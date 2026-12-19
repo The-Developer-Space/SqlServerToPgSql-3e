@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 15.6  |  Section 15.5 Common post-migration performance patterns
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- never-scanned indexes that do not back a unique or primary key constraint
 SELECT s.schemaname, s.relname AS table_name, s.indexrelname AS index_name, s.idx_scan,

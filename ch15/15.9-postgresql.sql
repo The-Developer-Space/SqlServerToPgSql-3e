@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 15.9  |  Section 15.7 Cost optimization: right-sizing
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- the 20 largest tables and materialized views, with their indexes
 SELECT n.nspname AS schema_name, c.relname AS relation,

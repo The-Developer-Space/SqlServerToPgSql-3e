@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 17.2  |  Section 17.3 Performance validation under real conditions
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- call counts and execution time for a specific
 -- customer-facing workload, pulled from pg_stat_statements

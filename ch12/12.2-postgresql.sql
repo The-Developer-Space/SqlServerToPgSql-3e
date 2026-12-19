@@ -2,7 +2,7 @@
 -- Listing 12.2  |  Section 12.2 Roles and permissions in practice
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 BEGIN;
 CREATE PROCEDURE app.approve_order(p_order_id integer)

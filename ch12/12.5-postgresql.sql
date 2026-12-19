@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 12.5  |  Section 12.2 Roles and permissions in practice
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- group roles first, then login roles, then membership
 CREATE ROLE report_readers NOLOGIN;

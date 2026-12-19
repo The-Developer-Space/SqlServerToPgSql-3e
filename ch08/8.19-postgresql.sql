@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 8.19  |  Section 8.12 Transactions, savepoints, and nested-transaction emulation
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- 42001 is the number this job was assigned in the lock-name table
 BEGIN;

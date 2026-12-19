@@ -2,7 +2,7 @@
 -- Listing 14.8  |  Section 14.9 A worked example: a read-replica topology for ReportingDB
 -- Target: PostgreSQL 19
 -- Requires: WAIT FOR is new in PostgreSQL 19.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- on the primary, after the nightly load has committed
 -- (returns an LSN such as 0/0306EE20)

@@ -2,7 +2,7 @@
 -- Listing 17.1  |  Section 17.2 Correctness validation under real production load
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- a post-cutover sanity check comparing each day's order
 -- volume and total against the trailing 90-day pattern, rather than

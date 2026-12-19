@@ -1,6 +1,6 @@
 # Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 # Listing 15.16  |  Section 15.13 Server configuration for SQL Server DBAs
-# Licence: MIT (see LICENSE).
+# License: MIT (see LICENSE).
 
 - hosts: databases
   become: true

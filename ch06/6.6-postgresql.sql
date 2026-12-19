@@ -2,7 +2,7 @@
 -- Listing 6.6  |  Section 6.12 Linked servers and cross-database queries
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 CREATE EXTENSION IF NOT EXISTS postgres_fdw;
 

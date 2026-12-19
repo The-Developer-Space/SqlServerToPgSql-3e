@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 3.3  |  Section 3.5 Case sensitivity of object names
 -- Target: SQL Server 2025 (17.x)
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- names longer than PostgreSQL's 63-byte limit (check non-ASCII names separately)
 SELECT 'table or view' AS Kind, o.name AS ObjectName

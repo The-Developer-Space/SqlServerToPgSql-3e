@@ -3,7 +3,7 @@
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
 -- Note: a fragment that shows the idea; it does not run on its own (creates empty schemas, then queries tables that the text only describes).
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- Option 3 in practice, the same two workloads as
 -- schemas in a single database, joinable directly with no

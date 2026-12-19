@@ -49,7 +49,7 @@ See [appendix-tables/INDEX.md](appendix-tables/INDEX.md).
 If a listing does not run on the versions above, open an issue and give the file name, your server version and the error message.
 Corrections to the book go in the errata list in this repo as they are confirmed.
 
-## Licence
+## License
 
 MIT. See [LICENSE](LICENSE). The scripts are provided as they are, without warranty, and you run them at your own risk.
-The tables in `appendix-tables/` are covered by the same licence. The text of the book itself is not.
+The tables in `appendix-tables/` are covered by the same license. The text of the book itself is not.

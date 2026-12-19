@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 3.7  |  Section 3.6 Database objects and feature support
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 CREATE TABLE person (person_id bigint PRIMARY KEY, name text NOT NULL);
 CREATE TABLE friends (

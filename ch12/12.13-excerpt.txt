@@ -1,6 +1,6 @@
 # Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 # Listing 12.13  |  Section 12.9 Encryption at rest and in transit
-# Licence: MIT (see LICENSE).
+# License: MIT (see LICENSE).
 
 # postgresql.conf
 listen_addresses = '10.0.4.12'

@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 2.5  |  Section 2.9 The extension ecosystem
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- store and query vector embeddings alongside relational data
 CREATE EXTENSION IF NOT EXISTS vector;

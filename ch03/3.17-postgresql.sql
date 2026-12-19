@@ -3,7 +3,7 @@
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
 -- Note: a fragment that shows the idea; it does not run on its own (assumes an employees table with manager_id; Listing 3.14 defines a different employees table).
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- RECURSIVE is required, or this is just a syntax error
 WITH RECURSIVE org_chart AS (

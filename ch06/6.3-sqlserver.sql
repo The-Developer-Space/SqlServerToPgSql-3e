@@ -2,7 +2,7 @@
 -- Listing 6.3  |  Section 6.10 A worked example: converting OrdersDB's core table
 -- Target: SQL Server 2025 (17.x)
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-sqlserver.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 CREATE TABLE dbo.Orders (
     OrderId INT IDENTITY(1,1) PRIMARY KEY,

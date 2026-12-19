@@ -2,7 +2,7 @@
 -- Listing 15.10  |  Section 15.7 Cost optimization: right-sizing
 -- Target: PostgreSQL 19
 -- Needs: pg_cron must be installed and preloaded.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 CREATE TABLE capacity_history (
     captured_at timestamptz NOT NULL DEFAULT now(),

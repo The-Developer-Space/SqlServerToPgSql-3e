@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 13.5  |  Section 13.3 pg_stat_activity: what's running right now
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- sessions idle inside a transaction, oldest first
 SELECT pid, usename, application_name, state,

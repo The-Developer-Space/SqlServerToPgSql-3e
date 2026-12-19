@@ -2,7 +2,7 @@
 -- Listing 8.2  |  Section 8.3 SQL syntax differences
 -- Target: SQL Server 2025 (17.x)
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-sqlserver.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 SELECT c.CustomerId,
   STUFF((SELECT ', ' + o.OrderRef

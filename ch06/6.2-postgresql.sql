@@ -2,7 +2,7 @@
 -- Listing 6.2  |  Section 6.6 Constraints and referential integrity
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 

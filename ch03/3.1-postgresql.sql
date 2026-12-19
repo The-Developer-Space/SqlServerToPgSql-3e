@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 3.1  |  Section 3.1 Database structure
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- query a table in another database as if it were local
 CREATE EXTENSION IF NOT EXISTS postgres_fdw;

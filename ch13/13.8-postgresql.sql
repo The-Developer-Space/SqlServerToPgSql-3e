@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 13.8  |  Section 13.6 Table and index bloat
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- tables with the most dead (unreclaimed) rows,
 -- and how long since they were last vacuumed

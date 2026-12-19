@@ -3,7 +3,7 @@
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
 -- Needs: pg_cron must be installed and preloaded.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- a multi-step job as one function, scheduled once
 CREATE OR REPLACE FUNCTION nightly_reconciliation() RETURNS void AS $$

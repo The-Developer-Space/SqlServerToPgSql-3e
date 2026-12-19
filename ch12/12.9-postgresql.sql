@@ -2,7 +2,7 @@
 -- Listing 12.9  |  Section 12.6 Row-Level Security in practice
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- the equivalent using native Row-Level Security
 ALTER TABLE orders ENABLE ROW LEVEL SECURITY;

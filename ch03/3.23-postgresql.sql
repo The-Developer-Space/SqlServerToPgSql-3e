@@ -3,7 +3,7 @@
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
 -- Note: a fragment that shows the idea; it does not run on its own (bulk insert into a customers(id, name) table that the example assumes).
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 INSERT INTO customers (id, name)
 SELECT id, md5(random()::text)

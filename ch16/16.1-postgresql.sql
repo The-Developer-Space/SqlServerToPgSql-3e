@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 16.1  |  Section 16.2 Minimal-downtime data synchronization
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- for a logical-replication secondary hop, lag in both
 -- bytes and wall-clock time, per subscriber

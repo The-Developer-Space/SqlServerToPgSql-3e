@@ -2,7 +2,7 @@
 -- Listing 9.5  |  Section 9.4 Distributed transactions
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 CREATE TABLE saga_instance (
     saga_id     uuid PRIMARY KEY,

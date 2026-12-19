@@ -2,7 +2,7 @@
 -- Listing 3.2  |  Section 3.2 Concurrency control
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
 SELECT count(*), sum(order_total) FROM orders;

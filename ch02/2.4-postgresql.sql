@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 2.4  |  Section 2.9 The extension ecosystem
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- enable query-level performance statistics
 CREATE EXTENSION IF NOT EXISTS pg_stat_statements;

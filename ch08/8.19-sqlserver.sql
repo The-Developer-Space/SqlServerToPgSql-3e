@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 8.19  |  Section 8.12 Transactions, savepoints, and nested-transaction emulation
 -- Target: SQL Server 2025 (17.x)
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 BEGIN TRAN;
 DECLARE @Rc int;

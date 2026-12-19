@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 6.5  |  Section 6.11 Validating the converted schema
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- the equivalent counts
 SELECT table_type, COUNT(*) FROM information_schema.tables

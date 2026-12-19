@@ -16,6 +16,6 @@ Where a table spans a section number with more than one part, the part name is a
 
 Use the tag that matches your edition. The third edition's tables are in the tag `3e`. Later corrections are listed in the errata.
 
-## Licence
+## License
 
 MIT, the same as the scripts in the rest of this repository. See [../LICENSE](../LICENSE).

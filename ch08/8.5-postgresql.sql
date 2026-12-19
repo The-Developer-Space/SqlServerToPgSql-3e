@@ -2,7 +2,7 @@
 -- Listing 8.5  |  Section 8.4 Translating a stored procedure: control flow and variables
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 CREATE OR REPLACE PROCEDURE update_loyalty_tier(p_customer_id INT)
 LANGUAGE plpgsql

@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 3.13  |  Section 3.11 Data type mapping
 -- Target: SQL Server 2025 (17.x)
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 SELECT s.name AS SchemaName,
   t.name AS TypeName,

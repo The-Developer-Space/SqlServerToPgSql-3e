@@ -3,7 +3,7 @@
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
 -- Note: a fragment that shows the idea; it does not run on its own (ON COMMIT DROP table needs an open transaction block).
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 CREATE TEMPORARY TABLE staging (customer_id INT, new_tier VARCHAR(20))
     ON COMMIT DROP;

@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 8.23  |  Section 8.16 A worked example: BillingDB's tax calculation and payment queue
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- tax calculation, converted from the CLR assembly
 CREATE OR REPLACE FUNCTION calculate_order_tax(p_order_total NUMERIC, p_jurisdiction VARCHAR)

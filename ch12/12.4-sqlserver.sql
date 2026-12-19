@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 12.4  |  Section 12.2 Roles and permissions in practice
 -- Target: SQL Server 2025 (17.x)
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 SELECT sp.name AS LoginName, sp.type_desc, sp.is_disabled, rp.name AS ServerRole
 FROM sys.server_principals AS sp

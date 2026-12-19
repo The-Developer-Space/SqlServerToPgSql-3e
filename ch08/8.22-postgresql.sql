@@ -3,7 +3,7 @@
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
 -- Needs: pgTAP must be installed.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- pgTAP: verify update_loyalty_tier (Section 8.4) sets the right tier
 SELECT plan(1);

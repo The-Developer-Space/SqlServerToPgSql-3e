@@ -2,7 +2,7 @@
 -- Listing 10.4  |  Section 10.7 A worked example: ReportingDB's nightly SSIS package
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- the extraction step, using postgres_fdw against OrdersDB
 -- (Chapter 3, Section 3.1 covers the CREATE SERVER/USER MAPPING setup)

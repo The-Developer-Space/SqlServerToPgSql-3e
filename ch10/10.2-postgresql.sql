@@ -2,7 +2,7 @@
 -- Listing 10.2  |  Section 10.3 pg_cron in practice
 -- Target: PostgreSQL 19
 -- Needs: pg_cron must be installed and preloaded.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- check recent run history and failures for a job
 SELECT jobid, status, return_message, start_time, end_time

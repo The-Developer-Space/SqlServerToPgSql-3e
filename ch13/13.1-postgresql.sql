@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 13.1  |  Section 13.2 pg_stat_statements in practice
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- the queries consuming the most total time, normalized
 -- across executions with different literal parameter values

@@ -3,7 +3,7 @@
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
 -- Note: this listing is meant to fail. The second INSERT raises a duplicate key error and the transaction can only be rolled back.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 BEGIN;
 INSERT INTO orders (order_id, customer_id) VALUES (1, 501);

@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing D.1  |  Section D.4 Running the check
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- MULE_INTERNAL databases (encoding removed)
 SELECT datname FROM pg_database

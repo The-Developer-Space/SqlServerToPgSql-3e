@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 # Listing 16.5  |  Section 16.3 The soak-in period
-# Licence: MIT (see LICENSE).
+# License: MIT (see LICENSE).
 
 # built-in scenario, on a scratch database only (-i creates the pgbench tables)
 pgbench -i -s 50 scratchdb

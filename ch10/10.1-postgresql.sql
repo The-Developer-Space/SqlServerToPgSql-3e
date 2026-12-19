@@ -2,7 +2,7 @@
 -- Listing 10.1  |  Section 10.3 pg_cron in practice
 -- Target: PostgreSQL 19
 -- Needs: pg_cron must be installed and preloaded.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- enable pg_cron, then schedule a nightly cleanup
 CREATE EXTENSION IF NOT EXISTS pg_cron;

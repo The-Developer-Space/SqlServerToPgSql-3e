@@ -2,7 +2,7 @@
 -- Listing 6.8  |  Section 6.14 Managing schema changes going forward
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 SET lock_timeout = '3s';   -- give up and retry instead of queueing every query behind us
 

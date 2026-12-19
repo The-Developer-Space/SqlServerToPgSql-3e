@@ -2,7 +2,7 @@
 -- Listing 13.14  |  Section 13.11 Replacing maintenance plans and DBCC CHECKDB
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 CREATE EXTENSION amcheck;
 

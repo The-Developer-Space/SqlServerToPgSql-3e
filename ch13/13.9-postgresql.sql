@@ -3,7 +3,7 @@
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
 -- Requires: REPACK is new in PostgreSQL 19.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- rewrite a bloated table; ACCESS EXCLUSIVE lock for the whole operation
 REPACK orders;

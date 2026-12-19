@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 8.7  |  Section 8.6 MERGE, OUTPUT, and upsert patterns
 -- Target: SQL Server 2025 (17.x)
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- MERGE used purely for an upsert
 MERGE dbo.InventoryCounts AS target

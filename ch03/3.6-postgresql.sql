@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 3.6  |  Section 3.5 Case sensitivity of object names
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 CREATE TABLE audit_log (id int, "user" text);
 INSERT INTO audit_log VALUES (1, 'alice');

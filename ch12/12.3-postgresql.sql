@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 12.3  |  Section 12.2 Roles and permissions in practice
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- tables that exist today
 GRANT SELECT ON ALL TABLES IN SCHEMA sales TO reporting;

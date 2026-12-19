@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 # Listing 2.6  |  Section 2.10 Setting up a local PostgreSQL environment for migration testing
-# Licence: MIT (see LICENSE).
+# License: MIT (see LICENSE).
 
 # Start a local PostgreSQL 18 instance for testing
 docker run --name pg-migration-test \

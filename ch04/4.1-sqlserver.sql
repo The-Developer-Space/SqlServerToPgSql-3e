@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 4.1  |  Section 4.2 Inventorying what you actually have
 -- Target: SQL Server 2025 (17.x)
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- a first-pass feature inventory for one database
 SELECT 'CLR assemblies' AS Feature, COUNT(*) AS Count FROM sys.assemblies WHERE is_user_defined = 1

@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 6.5  |  Section 6.11 Validating the converted schema
 -- Target: SQL Server 2025 (17.x)
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- object counts by type, for one schema
 SELECT type_desc, COUNT(*) FROM sys.objects

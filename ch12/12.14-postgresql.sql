@@ -2,7 +2,7 @@
 -- Listing 12.14  |  Section 12.11 Dynamic Data Masking
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 CREATE VIEW customers_masked AS
 SELECT

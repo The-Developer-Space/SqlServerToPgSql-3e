@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 13.13  |  Section 13.10 Extended Events
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- postgresql.conf, or via ALTER SYSTEM
 shared_preload_libraries = 'auto_explain,pg_stat_statements'

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 # Listing 5.1  |  Section 5.3 Self-managed PostgreSQL
-# Licence: MIT (see LICENSE).
+# License: MIT (see LICENSE).
 
 # how many huge pages this configuration needs (the documentation's example prints 3170)
 postgres -D $PGDATA -C shared_memory_size_in_huge_pages

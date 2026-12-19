@@ -2,7 +2,7 @@
 -- Listing 15.12  |  Section 15.11 Parameter sniffing, prepared statements, and plan caching
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 PREPARE orders_by_status (text) AS
     SELECT order_id, order_total FROM orders WHERE status = $1;

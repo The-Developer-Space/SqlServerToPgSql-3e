@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 15.15  |  Section 15.13 Server configuration for SQL Server DBAs
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- server-wide: written to postgresql.auto.conf, applied on reload
 ALTER SYSTEM SET random_page_cost = 1.1;

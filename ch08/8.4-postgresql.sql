@@ -2,7 +2,7 @@
 -- Listing 8.4  |  Section 8.3 SQL syntax differences
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 SELECT t.sku, t.qty
 FROM order_xml AS d,

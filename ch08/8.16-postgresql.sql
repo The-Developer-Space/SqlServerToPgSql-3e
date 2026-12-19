@@ -2,7 +2,7 @@
 -- Listing 8.16  |  Section 8.11 Table-valued parameters
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- Single-column case: array parameter
 CREATE FUNCTION mark_orders_shipped(order_ids INT[])

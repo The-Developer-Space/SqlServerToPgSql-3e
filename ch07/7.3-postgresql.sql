@@ -3,7 +3,7 @@
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
 -- Note: reads /data/orders_export.csv, a file the reader provides.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- defer constraint checking to the end of the transaction
 BEGIN;

@@ -2,7 +2,7 @@
 -- Listing 8.13  |  Section 8.9 Cursors and PL/pgSQL alternatives
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 DO $$
 DECLARE

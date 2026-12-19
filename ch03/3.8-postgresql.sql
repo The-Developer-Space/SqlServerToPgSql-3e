@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 3.8  |  Section 3.6 Database objects and feature support
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 WITH RECURSIVE reach (person_id, depth) AS (
     SELECT f.to_id, 1

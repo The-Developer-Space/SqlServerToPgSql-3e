@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 7.5  |  Section 7.6 Validating row counts
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- the equivalent, using live counts rather than catalog estimates
 -- for the definitive check (catalog estimates via pg_stat_user_tables are

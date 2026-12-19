@@ -2,7 +2,7 @@
 -- Listing 3.9  |  Section 3.8 Triggers
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- trigger function (row-level), then the trigger that references it
 CREATE FUNCTION audit_customers() RETURNS TRIGGER AS $$

@@ -2,7 +2,7 @@
 -- Listing 15.3  |  Section 15.4 Reading EXPLAIN
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 EXPLAIN (ANALYZE, BUFFERS)
 SELECT c.customer_name, SUM(o.order_total)

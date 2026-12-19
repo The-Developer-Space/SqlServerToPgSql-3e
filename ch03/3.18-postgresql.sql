@@ -2,7 +2,7 @@
 -- Listing 3.18  |  Section 3.13 Collation, case sensitivity, and string comparison
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- LIKE matches only alice, alicia (case-sensitive)
 SELECT * FROM Users WHERE UserName LIKE 'alic%';

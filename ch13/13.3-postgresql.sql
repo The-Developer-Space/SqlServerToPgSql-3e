@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 13.3  |  Section 13.3 pg_stat_activity: what's running right now
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- who's blocking whom, right now
 SELECT blocked.pid AS blocked_pid, blocked.query AS blocked_query,

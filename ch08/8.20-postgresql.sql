@@ -2,7 +2,7 @@
 -- Listing 8.20  |  Section 8.12 Transactions, savepoints, and nested-transaction emulation
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 WITH next_job AS (
     SELECT id

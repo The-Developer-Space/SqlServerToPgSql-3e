@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing C.3  |  Section C.4 The decision, and why
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- confirming a shared instance's actual database layout,
 -- worth running against any environment you've inherited rather

@@ -2,7 +2,7 @@
 -- Listing 3.20  |  Section 3.13 Collation, case sensitivity, and string comparison
 -- Target: PostgreSQL 19
 -- Note: needs a database named appdb and an old collation version; run by hand.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- collations whose recorded version differs from the library in use
 SELECT c.collname, c.collversion, pg_collation_actual_version(c.oid) AS actual_version

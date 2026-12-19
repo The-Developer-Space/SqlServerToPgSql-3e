@@ -1,6 +1,6 @@
 // Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 // Listing 16.3  |  Section 16.2 Minimal-downtime data synchronization
-// Licence: MIT (see LICENSE).
+// License: MIT (see LICENSE).
 
 // Debezium SQL Server source connector, key settings
 {

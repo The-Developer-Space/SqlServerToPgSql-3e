@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 15.7  |  Section 15.5 Common post-migration performance patterns
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- indexes on the same table with the same columns, operator classes, expressions, and predicate
 SELECT indrelid::regclass AS table_name,

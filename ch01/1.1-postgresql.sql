@@ -2,7 +2,7 @@
 -- Listing 1.1  |  Section 1.10 A first taste: the same query, both platforms
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 SELECT
     c.customer_id,

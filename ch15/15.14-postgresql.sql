@@ -1,7 +1,7 @@
 -- Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
 -- Listing 15.14  |  Section 15.13 Server configuration for SQL Server DBAs
 -- Target: PostgreSQL 19
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- what needs a restart, and what is waiting for one
 SELECT name, setting, context, pending_restart

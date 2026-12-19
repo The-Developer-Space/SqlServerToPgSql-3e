@@ -2,7 +2,7 @@
 -- Listing 8.13  |  Section 8.9 Cursors and PL/pgSQL alternatives
 -- Target: SQL Server 2025 (17.x)
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-sqlserver.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 DECLARE @OrderId INT, @Total NUMERIC(10,2);
 DECLARE OrderCursor CURSOR FOR

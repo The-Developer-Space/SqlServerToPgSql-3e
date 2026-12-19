@@ -2,7 +2,7 @@
 -- Listing 8.9  |  Section 8.7 Triggers, revisited
 -- Target: PostgreSQL 19
 -- Setup: where this refers to customers, orders and similar tables, load setup/sample-schema-postgresql.sql first.
--- Licence: MIT (see LICENSE).
+-- License: MIT (see LICENSE).
 
 -- statement-level trigger with a transition table,
 -- for logic that needs to see the whole affected batch at once
