@@ -1,4 +1,4 @@
--- Sample schema that the book's SQL Server listings assume. Loaded into each bookverify_<chapter> database before its listings run.
+-- Sample schema that the book's SQL Server listings assume. Load it into an empty database before you run the listings.
 CREATE TABLE dbo.Customers (CustomerId int IDENTITY(1,1) PRIMARY KEY, CustomerName nvarchar(100) NOT NULL DEFAULT 'x', DisplayName nvarchar(100), FullName nvarchar(100),
   Email nvarchar(200), Phone nvarchar(30), City nvarchar(60), PostalCode nvarchar(20), LoyaltyTier nvarchar(20) DEFAULT 'standard', LifetimeValue decimal(12,2) DEFAULT 0, TierReviewDue bit DEFAULT 0);
 CREATE TABLE dbo.Orders (OrderId int IDENTITY(1,1) PRIMARY KEY, CustomerId int REFERENCES dbo.Customers, OrderRef nvarchar(30), OrderDate datetime2 DEFAULT SYSDATETIME(),

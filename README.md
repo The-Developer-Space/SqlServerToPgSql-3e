@@ -5,7 +5,7 @@ Every code listing in the book is here as a file you can open, copy and run, so 
 
 The book targets **PostgreSQL 19** and **SQL Server 2025 (version 17.x)**.
 
-Get it with `git clone https://github.com/The-Developer-Space/SqlServerToPgSql-3E.git`, or use the *Code* button on the repository page to download a zip.
+Get it with `git clone https://github.com/The-Developer-Space/SqlServerToPgSql-3e.git`, or use the *Code* button on the repository page to download a zip.
 
 ## Finding the file for a listing
 
