@@ -1,0 +1,21 @@
+﻿Symptom,Likely cause,First check
+A query that was fast in SQL Server is slow,"Stale statistics, a missing or different index, an implicit cast, or a generic plan","EXPLAIN (ANALYZE, BUFFERS), then ANALYZE the table (15.4, 15.11)"
+Duplicate key errors right after a bulk load,A sequence was not moved past the loaded identity values,"Compare max(id) with the sequence, then setval (6.5)"
+relation does not exist for a table that is there,A mixed-case name created with quotes,List the exact name in pg_class (3.5)
+Row counts match but totals differ,"Trailing spaces, case, rounding, or time zone handling","Run the type-fidelity spot checks (7.8, A.6)"
+Sort order or LIKE results differ,"A different collation, or a changed collation library",Check the database and column collation (3.13)
+A report fails or returns nothing for the application role,"A missing privilege, a default PUBLIC privilege, or row-level security with no policy","Test as the application role (12.2, 12.6)"
+A migrated procedure fails for other users,"It runs with the caller’s privileges, not the owner’s",Check SECURITY DEFINER and the grants (12.2)
+too many connections,No pooler between the application and the server,"Count pg_stat_activity by state, then add a pooler (15.2)"
+Sessions wait on each other,"A transaction left open, or updates in different orders","pg_stat_activity, pg_locks, pg_blocking_pids (13.3, A.9)"
+Errors 40P01 or 40001 in the application,"Deadlocks, or Repeatable Read and Serializable conflicts",Add a retry of the whole transaction (9.5)
+Disk fills on the primary,"An inactive replication slot, or failing WAL archiving","pg_replication_slots, pg_stat_archiver (14.2)"
+A table keeps growing though rows are deleted,"Dead rows that vacuum cannot remove, usually behind an old transaction","n_dead_tup, the oldest open transaction (13.3, 13.6)"
+Autovacuum runs all the time,A bulk change outran its settings,Per-table settings and cost limits (15.6)
+Commits are slow,"Slow WAL flush, or a synchronous standby","Wait events WALSync and SyncRep (A.10, 14.2)"
+Replication lag keeps growing,"A slow standby, a long query on the standby, or a busy slot",pg_stat_replication lag columns (13.7)
+The application errors after a failover,Existing connections do not follow the new primary,Check the endpoint and pooler (14.5)
+Wrong times in reports,"Session time zone, or text parsed as timestamp with no zone","SHOW TimeZone, the column type (3.11)"
+"A query is fast, then slow after a few runs",A prepared statement switched to a generic plan,plan_cache_mode (15.11)
+A query with a leading-wildcard LIKE is slow,No ordinary index can serve it,A trigram index (A.6)
+A settings change has no effect,"It needs a reload or a restart, or a role setting overrides it",pg_settings context and source (15.13)

@@ -1,0 +1,167 @@
+[
+ {
+  "gotcha": "Case sensitivity",
+  "what_happens": "SQL Server compares strings without regard to case by default; PostgreSQL compares them case-sensitively, so equality and LIKE match fewer rows. PostgreSQL also lowercases unquoted identifiers and is case-sensitive on quoted ones.",
+  "where_in_the_book": "Chapter 3, Sections 3.5 and 3.13"
+ },
+ {
+  "gotcha": "Identifier length",
+  "what_happens": "PostgreSQL truncates names longer than 63 bytes and issues only a notice, so a script that looks the object up by its full name reports it missing.",
+  "where_in_the_book": "Chapter 3, Section 3.5"
+ },
+ {
+  "gotcha": "Trailing whitespace",
+  "what_happens": "SQL Server ignores trailing spaces in varchar comparisons; PostgreSQL does not.",
+  "where_in_the_book": "Chapter 3, Section 3.13"
+ },
+ {
+  "gotcha": "LEN and trailing spaces",
+  "what_happens": "SQL Server’s LEN ignores trailing spaces; PostgreSQL’s length counts them in text and varchar values.",
+  "where_in_the_book": "Chapter 8, Section 8.2"
+ },
+ {
+  "gotcha": "NULLs in unique constraints",
+  "what_happens": "SQL Server allows one NULL in a unique column; PostgreSQL allows many unless the constraint says NULLS NOT DISTINCT.",
+  "where_in_the_book": "Chapter 6, Section 6.6"
+ },
+ {
+  "gotcha": "Row order",
+  "what_happens": "A query with no ORDER BY has no guaranteed order in PostgreSQL, so code that relied on clustered-key order can see rows in a different order.",
+  "where_in_the_book": "Chapter 6, Section 6.4"
+ },
+ {
+  "gotcha": "ROUND on float values",
+  "what_happens": "SQL Server rounds ties away from zero; PostgreSQL does too for numeric, but for double precision the tie rule is platform dependent and usually round to nearest even.",
+  "where_in_the_book": "Chapter 8, Section 8.2"
+ },
+ {
+  "gotcha": "DATETIME rounding",
+  "what_happens": "SQL Server’s legacy DATETIME rounds to roughly 3.33ms increments; PostgreSQL’s timestamp keeps microsecond precision and has no such rounding.",
+  "where_in_the_book": "Chapter 3, Section 3.11"
+ },
+ {
+  "gotcha": "Date literals",
+  "what_happens": "A string such as 01/02/2026 is read as January 2 or February 1 depending on the DateStyle setting, with no error either way.",
+  "where_in_the_book": "Chapter 3, Section 3.11"
+ },
+ {
+  "gotcha": "NOLOCK hints",
+  "what_happens": "Usually addressing a blocking problem PostgreSQL’s MVCC doesn’t have in the first place; review before porting, don’t translate mechanically.",
+  "where_in_the_book": "Chapter 3, Section 3.2"
+ },
+ {
+  "gotcha": "LEN/OCTET_LENGTH",
+  "what_happens": "A documented wrong mapping in older migration guides. LEN maps to LENGTH, not OCTET_LENGTH.",
+  "where_in_the_book": "Chapter 8, Section 8.2"
+ },
+ {
+  "gotcha": "Materialized view staleness",
+  "what_happens": "PostgreSQL materialized views don’t auto-refresh.",
+  "where_in_the_book": "Chapter 6, Section 6.7"
+ },
+ {
+  "gotcha": "Dropped cascade actions",
+  "what_happens": "A foreign key that loses ON DELETE CASCADE in conversion falls back to NO ACTION, and the problem shows only when someone deletes a parent row.",
+  "where_in_the_book": "Chapter 6, Section 6.6"
+ },
+ {
+  "gotcha": "Identity sequence drift",
+  "what_happens": "A bulk load with explicit identity values needs setval() afterward, or the next application insert collides.",
+  "where_in_the_book": "Chapter 6, Section 6.5; Chapter 7, Section 7.4"
+ },
+ {
+  "gotcha": "Collation library changes",
+  "what_happens": "An operating system or ICU change can leave text indexes out of order with no error, and queries quietly miss rows.",
+  "where_in_the_book": "Chapter 3, Section 3.13"
+ },
+ {
+  "gotcha": "Generic plan flips",
+  "what_happens": "A prepared statement can change plans after its fifth execution, so a query that was fast in testing slows down in the application.",
+  "where_in_the_book": "Chapter 15, Section 15.11"
+ },
+ {
+  "gotcha": "SELECT INTO without STRICT",
+  "what_happens": "In PL/pgSQL it takes the first row, or sets the targets to NULL when no row comes back.",
+  "where_in_the_book": "Chapter 8, Section 8.10"
+ },
+ {
+  "gotcha": "Leading-wildcard LIKE",
+  "what_happens": "A LIKE pattern that starts with a wildcard never uses a standard B-tree index; check whether a different index strategy hid this on SQL Server, and consider pg_trgm.",
+  "where_in_the_book": "Chapter 15, Section 15.5"
+ },
+ {
+  "gotcha": "Missing integrity checks",
+  "what_happens": "Nothing runs the equivalent of DBCC CHECKDB unless you schedule it.",
+  "where_in_the_book": "Chapter 13, Section 13.11"
+ },
+ {
+  "gotcha": "Stale statistics on partitioned tables",
+  "what_happens": "Autovacuum does not analyze a partitioned table itself, so the parent’s statistics stay stale until you run ANALYZE on it.",
+  "where_in_the_book": "Chapter 13, Section 13.11; Chapter 15, Section 15.12"
+ },
+ {
+  "gotcha": "Idle-in-transaction sessions",
+  "what_happens": "They raise no error while they hold back vacuum and let bloat build.",
+  "where_in_the_book": "Chapter 13, Section 13.3"
+ },
+ {
+  "gotcha": "Dead rows building up",
+  "what_happens": "Bursty updates can outrun autovacuum, and the only symptom is a table and its indexes growing on disk.",
+  "where_in_the_book": "Chapter 3, Section 3.14"
+ },
+ {
+  "gotcha": "Inactive replication slots",
+  "what_happens": "They keep WAL on the primary until the disk fills, unless max_slot_wal_keep_size or idle_replication_slot_timeout limits it.",
+  "where_in_the_book": "Chapter 14, Section 14.2"
+ },
+ {
+  "gotcha": "Failing WAL archiving",
+  "what_happens": "A failing archive command is retried quietly while pg_wal keeps growing; alert on pg_stat_archiver and on the size of pg_wal.",
+  "where_in_the_book": "Chapter 14, Section 14.2"
+ },
+ {
+  "gotcha": "Time zone settings",
+  "what_happens": "The same timestamptz value displays differently under different TimeZone settings, and the original offset of a DATETIMEOFFSET value is not kept.",
+  "where_in_the_book": "Chapter 3, Section 3.11"
+ },
+ {
+  "gotcha": "Time zone in timestamp input",
+  "what_happens": "For timestamp without time zone, PostgreSQL silently ignores any time zone in the input.",
+  "where_in_the_book": "Chapter 3, Section 3.11"
+ },
+ {
+  "gotcha": "Encoding on export",
+  "what_happens": "NVARCHAR data exported through a Windows code page can corrupt non-ASCII characters with no error.",
+  "where_in_the_book": "Chapter 7, Section 7.5"
+ },
+ {
+  "gotcha": "Procedures run with the caller’s privileges",
+  "what_happens": "A converted procedure fails for application users unless it is declared SECURITY DEFINER or the users hold the table privileges.",
+  "where_in_the_book": "Chapter 12, Section 12.2"
+ },
+ {
+  "gotcha": "Default PUBLIC privileges",
+  "what_happens": "New functions are executable by every role, and a database restored from an older dump may still let every role create objects in public.",
+  "where_in_the_book": "Chapter 12, Section 12.2"
+ },
+ {
+  "gotcha": "Row-level security with no policy",
+  "what_happens": "A table with RLS enabled and no policy returns zero rows to every query, which looks like an empty table, not a permission error.",
+  "where_in_the_book": "Chapter 12, Section 12.6"
+ },
+ {
+  "gotcha": "Connections do not follow a failover",
+  "what_happens": "Only new connections find the new primary, so the pool and the retry logic matter.",
+  "where_in_the_book": "Chapter 14, Section 14.5"
+ },
+ {
+  "gotcha": "JSON stored as jsonb",
+  "what_happens": "Whitespace, key order, and duplicate keys are not preserved.",
+  "where_in_the_book": "Chapter 8, Section 8.3"
+ },
+ {
+  "gotcha": "NOTIFY with no listener",
+  "what_happens": "A notification sent while nobody is listening is lost, unlike a Service Broker message.",
+  "where_in_the_book": "Chapter 9, Section 9.3"
+ }
+]

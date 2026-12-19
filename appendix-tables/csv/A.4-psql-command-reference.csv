@@ -1,0 +1,57 @@
+﻿Group,Command,Purpose,Sec.
+Connect and orient,\c dbname,Connect to another database; the old connection is closed,2.8
+Connect and orient,\conninfo,"Show the current connection, including SSL details",2.8
+Connect and orient,"\l, \l+",List databases; + adds sizes,2.8
+Connect and orient,\dn,List schemas,2.8
+Connect and orient,\dx,List installed extensions,2.9
+Connect and orient,\dconfig,"List server settings; with no pattern, only those that differ from the default",2.8
+Connect and orient,"\du, \dg",List roles (the two commands are equivalent),2.8
+Describe objects,"\dt, \dt+",List tables; + adds on-disk size,2.8
+Describe objects,"\dv, \dm, \di, \ds","List views, materialized views, indexes, or sequences",2.8
+Describe objects,\d name,"Describe a table or view: columns, indexes, constraints",2.8
+Describe objects,\d+ name,"The same, plus column comments, view definition, and access method",2.8
+Describe objects,\dp,"List access privileges on tables, views, and sequences",12.2
+Describe objects,\df,List functions and procedures,2.8
+Describe objects,"\sf name, \sv name",Show the source of a function or a view,2.8
+Describe objects,"\dT, \dD","List data types, or domains",3.11
+Run and script,\i file,Run the commands in a file,2.8
+Run and script,\ir file,"Like \i, but a relative path starts from the script’s own directory",2.8
+Run and script,\o file,Send query output to a file or pipe; \o alone restores the screen,2.8
+Run and script,\e,Edit the query buffer or a file in your editor,2.8
+Run and script,"\g, \gx","Run the buffer; \g file sends the result to a file, and \gx forces expanded output",2.8
+Run and script,\gset prefix,Store a one-row result in psql variables,2.8
+Run and script,\gexec,Run each value of the result as a SQL statement,2.8
+Run and script,\copy,Client-side COPY to or from a file on your machine,7.3
+Run and script,\set name value,Set a psql variable (not the SQL SET); \unset name removes it,8.3
+Run and script,\echo text,Print text; \qecho writes it to the \o output instead,8.3
+Run and script,"\if, \elif, \else, \endif",Conditional blocks in a script,2.8
+Run and script,\watch,"Run the buffer again every 2 seconds, or at the interval you give",2.8
+Output and formatting,\timing,Show the run time of each statement,15.4
+Output and formatting,"\x, \x auto",Toggle expanded output; auto uses it when a multi-column result is wider than the screen,2.8
+Output and formatting,\pset,Set output options such as the format and the pager,2.8
+Output and formatting,\t,"Show rows only, with no column headers",2.8
+Output and formatting,\encoding,Show or set the client encoding,3.3
+Output and formatting,\password,Change a role’s password without sending it in the clear to the log,12.9
+Help and exit,\h command,Show SQL syntax help for a command,2.8
+Help and exit,\?,List the psql commands,2.8
+Help and exit,\q,"Quit; inside a script run with \i, it stops only that script",2.8
+Command-line options,"-h, -p, -U, -d","Host, port, user, and database; -d can be a connection string",2.8
+Command-line options,-f file,Run a file; - reads standard input,2.8
+Command-line options,"-c ""command""",Run one command string; psql then exits instead of reading input,2.8
+Command-line options,-1,Run all -c and -f items in one transaction (needs -c or -f),2.8
+Command-line options,-v name=value,"Set a psql variable, like \set",2.8
+Command-line options,-X,Skip the startup files (~/.psqlrc and the system-wide psqlrc),2.8
+Command-line options,"-A, -t, -q","Unaligned output, rows only, and quiet mode",2.8
+Command-line options,-o file,Send output to a file,2.8
+Command-line options,-l,List databases and exit,2.8
+Command-line options,"-w, -W","Never prompt for a password, or always prompt",2.8
+Command-line options,-E,Echo the queries behind backslash commands such as \d,2.8
+Variables and exit status,ON_ERROR_STOP,Stop at the first error; psql then exits with status 3,2.8
+Variables and exit status,ON_ERROR_ROLLBACK,"Keep the transaction alive after a failed statement, using an implicit savepoint; interactive limits this to interactive sessions",8.12
+Variables and exit status,Exit status,"0 success, 1 psql error, 2 connection lost in a script, 3 script error with ON_ERROR_STOP",2.8
+Connection settings,Connection string,"postgresql://user@host:5432/db?sslmode=require, or host=... dbname=... pairs",2.8
+Connection settings,~/.pgpass,One host:port:database:user:password per line; ignored unless the mode is 0600,2.8
+Connection settings,"PGHOST, PGPORT, PGDATABASE, PGUSER",Environment variables that set the matching connection parameters,2.8
+Connection settings,PGPASSWORD,"Sets the password, but the documentation advises against it",12.9
+Connection settings,PGSSLMODE,Sets sslmode; the default is prefer,12.9
+Connection settings,PGSERVICE,Selects a named service from ~/.pg_service.conf,2.8

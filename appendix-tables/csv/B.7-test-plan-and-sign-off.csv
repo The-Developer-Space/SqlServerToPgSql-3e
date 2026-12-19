@@ -1,0 +1,30 @@
+﻿Group,Field,Entry,Sec.
+Identification,"Database name, as in the B.1 record",,7.6
+Identification,"Test environment, and how closely it matches production",,16.3
+Identification,"Test lead, and test window",,16.3
+Schema,"Converted schema compared with the source: tables, columns, constraints, indexes",☐ Pass   ☐ Fail   ☐ N/A,6.11
+Schema,Identity values and sequences set past the loaded data,☐ Pass   ☐ Fail   ☐ N/A,6.5
+Schema,Foreign keys and check constraints validated,☐ Pass   ☐ Fail   ☐ N/A,7.4
+Data,Row counts match for every table,☐ Pass   ☐ Fail   ☐ N/A,7.6
+Data,Checksums match for the tables that carry money or compliance risk,☐ Pass   ☐ Fail   ☐ N/A,7.7
+Data,Targeted spot checks on the types that convert with care,☐ Pass   ☐ Fail   ☐ N/A,7.8
+Data,Reconciliation at scale for the largest tables,☐ Pass   ☐ Fail   ☐ N/A,7.9
+Data,Evidence kept in,,7.10
+Code and application,Every converted procedure tested with real inputs and error cases,☐ Pass   ☐ Fail   ☐ N/A,8.15
+Code and application,Error handling returns the codes the application expects,☐ Pass   ☐ Fail   ☐ N/A,A.8
+Code and application,"Drivers and connection strings tested, including the retry on 40P01 and 40001",☐ Pass   ☐ Fail   ☐ N/A,9.5
+Code and application,Scheduled jobs and ETL replacements run and monitored,☐ Pass   ☐ Fail   ☐ N/A,10.8
+Code and application,Reports compared with the SQL Server output,☐ Pass   ☐ Fail   ☐ N/A,10.9
+Security,"Every test ran as the application role, not the migration account",☐ Pass   ☐ Fail   ☐ N/A,12.2
+Security,"Authentication, TLS, and row-level security tested",☐ Pass   ☐ Fail   ☐ N/A,12.3
+Security,Audit logging confirmed,☐ Pass   ☐ Fail   ☐ N/A,12.8
+Performance,The load test ran at production concurrency and compared with the SQL Server baseline,☐ Pass   ☐ Fail   ☐ N/A,16.3
+Performance,The slowest statements were reviewed with EXPLAIN,☐ Pass   ☐ Fail   ☐ N/A,15.4
+Performance,The pooler was tested at peak connection counts,☐ Pass   ☐ Fail   ☐ N/A,15.2
+Operations,A backup was restored and checked,☐ Pass   ☐ Fail   ☐ N/A,14.7
+Operations,A failover was rehearsed,☐ Pass   ☐ Fail   ☐ N/A,14.7
+Operations,Monitoring and alert rules fire on a test condition,☐ Pass   ☐ Fail   ☐ N/A,13.9
+Operations,"The runbook was rehearsed (B.3), and the rollback plan exists (B.8)",☐ Pass   ☐ Fail   ☐ N/A,16.4
+Exceptions and sign-off,"Failed checks accepted as exceptions, with the reason, owner, and date",,17.10
+Exceptions and sign-off,"Signed off by: test lead, application owner, DBA, security",,17.10
+Exceptions and sign-off,Date,,17.10

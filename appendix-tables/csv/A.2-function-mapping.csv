@@ -1,0 +1,84 @@
+﻿Group,Purpose,SQL Server,PostgreSQL,Sec.
+String functions,String length (characters),LEN,"LENGTH / CHAR_LENGTH, not OCTET_LENGTH",8.2
+String functions,String length (bytes),(no direct equivalent),OCTET_LENGTH,8.2
+String functions,Substring,SUBSTRING,SUBSTRING,8.2
+String functions,Left/right N characters,LEFT / RIGHT,LEFT / RIGHT,8.2
+String functions,Concatenation,+ or CONCAT,|| or CONCAT,8.2
+String functions,Concatenate with separator,CONCAT_WS,CONCAT_WS,8.2
+String functions,Uppercase / lowercase,UPPER / LOWER,UPPER / LOWER,8.2
+String functions,Title case,(no built-in; procedural code),INITCAP,8.2
+String functions,Trim both ends,TRIM (2017+),TRIM / BTRIM,8.2
+String functions,Trim one side,LTRIM / RTRIM,LTRIM / RTRIM,8.2
+String functions,Left/right-pad a string,(no built-in; REPLICATE plus concatenation),LPAD / RPAD,8.2
+String functions,Find substring position,CHARINDEX,"POSITION, or STRPOS",8.2
+String functions,Wildcard pattern position,PATINDEX,SUBSTRING with a POSIX pattern,8.2
+String functions,Replace all occurrences,REPLACE,REPLACE,8.2
+String functions,Replace at a position/length,STUFF,OVERLAY,8.2
+String functions,Repeat a string,REPLICATE,REPEAT,8.2
+String functions,Repeat a space,SPACE,"REPEAT(' ', n)",8.2
+String functions,Reverse a string,REVERSE,REVERSE,8.2
+String functions,Split into rows/array,STRING_SPLIT (2016+),"STRING_TO_ARRAY, or REGEXP_SPLIT_TO_TABLE",8.2
+String functions,Aggregate rows into a string,STRING_AGG (2017+),STRING_AGG,8.3
+String functions,Format a string with placeholders,FORMAT,FORMAT,8.2
+String functions,Character code of first character,ASCII,ASCII,8.2
+String functions,Character from code,CHAR,CHR,8.2
+String functions,Quote an identifier/literal safely,QUOTENAME,QUOTE_IDENT / QUOTE_LITERAL,8.2
+String functions,Regular expression match,"(no native support; LIKE/PATINDEX only, or CLR)","~, ~* operators; REGEXP_MATCH, REGEXP_MATCHES",8.2
+String functions,Regular expression replace,(CLR only),REGEXP_REPLACE,8.2
+String functions,SQL-standard regex functions,(no equivalent),"REGEXP_COUNT, REGEXP_INSTR, REGEXP_SUBSTR (PostgreSQL 15+)",8.2
+Date and time functions,Current date and time,GETDATE(),"NOW(), or CURRENT_TIMESTAMP",8.2
+Date and time functions,Current date only,CAST(GETDATE() AS DATE),CURRENT_DATE,8.2
+Date and time functions,Current time only,CAST(GETDATE() AS TIME),CURRENT_TIME,8.2
+Date and time functions,Current UTC time,GETUTCDATE(),NOW() AT TIME ZONE 'UTC',8.2
+Date and time functions,Add an interval to a date,DATEADD,"+ INTERVAL '...', e.g. date_col + INTERVAL '1 day'",8.2
+Date and time functions,Difference between two dates,DATEDIFF,"Subtraction (yields an interval), or EXTRACT(EPOCH FROM ...)",8.2
+Date and time functions,Extract a date part,"DATEPART, or YEAR()/MONTH()/DAY()","DATE_PART, or EXTRACT(part FROM ...)",8.2
+Date and time functions,Truncate to a date part,DATETRUNC (2022+),DATE_TRUNC,8.2
+Date and time functions,Format a date as text,"FORMAT, or CONVERT with a style code",TO_CHAR,8.2
+Date and time functions,Parse text into a date,CONVERT / TRY_CONVERT / PARSE,"TO_DATE, TO_TIMESTAMP, or CAST/::",8.2
+Date and time functions,Last day of the month,EOMONTH,"(DATE_TRUNC('month', d) + INTERVAL '1 month - 1 day')::date",8.2
+Date and time functions,Day of week,"DATEPART(weekday, ...) / DATENAME","EXTRACT(DOW FROM ...), or TO_CHAR(d, 'Day')",8.2
+Date and time functions,"Age between two dates, as a calendar interval","DATEDIFF(year, ...) (integer only)","AGE(d1, d2) (returns a full interval: years, months, days)",8.2
+Mathematical functions,Absolute value,ABS,ABS,8.2
+Mathematical functions,Ceiling / floor,CEILING / FLOOR,CEIL / FLOOR,8.2
+Mathematical functions,Round,"ROUND(x, n)","ROUND(x, n)",8.2
+Mathematical functions,Truncate,"ROUND(x, n, 1)","TRUNC(x, n)",8.2
+Mathematical functions,Power / square root,POWER / SQRT,POWER / SQRT,8.2
+Mathematical functions,Exponential / logarithm,EXP / LOG / LOG10,"EXP / LN / LOG / LOG(base, x)",8.2
+Mathematical functions,Modulo,%,"%, or MOD(x, y)",8.2
+Mathematical functions,Sign of a number,SIGN,SIGN,8.2
+Mathematical functions,Random number (0 to 1),RAND(),RANDOM(),8.2
+Mathematical functions,Constant pi,PI(),PI(),8.2
+Aggregate functions,Count / sum / average / min / max,COUNT / SUM / AVG / MIN / MAX,COUNT / SUM / AVG / MIN / MAX,8.2
+Aggregate functions,String aggregation,STRING_AGG (2017+),STRING_AGG,8.2
+Aggregate functions,Array aggregation,(no built-in; FOR JSON as a workaround),ARRAY_AGG,8.2
+Aggregate functions,JSON aggregation,FOR JSON clause,"JSON_AGG, JSONB_AGG",8.2
+Aggregate functions,Standard deviation / variance,"STDEV / STDEVP, VAR / VARP","STDDEV_SAMP / STDDEV_POP, VAR_SAMP / VAR_POP",8.2
+Aggregate functions,Conditional aggregation,SUM(CASE WHEN ... THEN 1 ELSE 0 END),"Same CASE pattern, or COUNT(*) FILTER (WHERE ...)",8.2
+Aggregate functions,Grouping sets / cube / rollup,"GROUPING SETS, CUBE, ROLLUP","GROUPING SETS, CUBE, ROLLUP",8.2
+Aggregate functions,Percentile,"PERCENTILE_CONT, PERCENTILE_DISC (as window functions)","PERCENTILE_CONT, PERCENTILE_DISC (as ordered-set aggregates)",8.2
+Conditional expressions and NULL handling,Two-argument null coalescing,"ISNULL(a, b)","COALESCE(a, b)",8.2
+Conditional expressions and NULL handling,N-argument null coalescing,(no built-in; nested ISNULL),"COALESCE(a, b, c, ...)",8.2
+Conditional expressions and NULL handling,Return null if two values are equal,NULLIF,NULLIF,8.2
+Conditional expressions and NULL handling,Inline conditional,"IIF(cond, a, b) (2012+)",(no direct equivalent; use CASE WHEN cond THEN a ELSE b END),8.2
+Conditional expressions and NULL handling,Multi-branch conditional,CASE WHEN ... THEN ... END,CASE WHEN ... THEN ... END,8.2
+Type conversion,Convert with explicit type,CAST(x AS type),"CAST(x AS type), or the shorthand x::type",8.2
+Type conversion,Convert with style/format code,"CONVERT(type, x, style)",TO_CHAR/TO_DATE/TO_NUMBER for formatted conversions,8.2
+Type conversion,"Convert, returning NULL on failure",TRY_CAST / TRY_CONVERT,No direct equivalent; pg_input_is_valid() (PostgreSQL 16+) tests validity,8.2
+Window functions,Skip NULLs in a window function,"IGNORE NULLS on FIRST_VALUE, LAST_VALUE, LAG, LEAD (SQL Server 2022+)",Same IGNORE NULLS syntax in PostgreSQL 19+; a subquery rewrite before that,8.2
+JSON functions,Extract a scalar value,JSON_VALUE,"->> operator, or JSON_VALUE (PostgreSQL 17+, SQL-standard form)",8.2
+JSON functions,Extract an object/array,JSON_QUERY,"-> operator, or JSON_QUERY (PostgreSQL 17+)",8.2
+JSON functions,Test whether text is valid JSON,ISJSON,IS JSON (PostgreSQL 16+),8.2
+JSON functions,Modify a value in place,JSON_MODIFY,JSONB_SET,8.2
+JSON functions,Shred JSON into rows/columns,OPENJSON,"JSON_TABLE (PostgreSQL 17+), or JSONB_TO_RECORDSET",8.3
+JSON functions,Build JSON from query results,FOR JSON PATH / FOR JSON AUTO,"JSON_AGG, JSONB_BUILD_OBJECT, ROW_TO_JSON",8.2
+JSON functions,Path-based query,(no direct equivalent),JSONB_PATH_QUERY (SQL/JSON path expressions),8.2
+System and metadata functions,Server/engine version,@@VERSION,VERSION(),8.2
+System and metadata functions,Current database name,DB_NAME(),CURRENT_DATABASE(),8.2
+System and metadata functions,Current schema,SCHEMA_NAME(),CURRENT_SCHEMA(),8.2
+System and metadata functions,Resolve an object name to its ID,OBJECT_ID,TO_REGCLASS,8.2
+System and metadata functions,Rows affected by the last statement,@@ROWCOUNT,GET DIAGNOSTICS ... = ROW_COUNT (PL/pgSQL),8.13
+System and metadata functions,Last identity value inserted,SCOPE_IDENTITY() / @@IDENTITY,"RETURNING <column>, or CURRVAL(...)",8.13
+System and metadata functions,Generate a new GUID/UUID,NEWID(),"GEN_RANDOM_UUID(), or UUIDV7() (PostgreSQL 18+, timestamp-ordered)",8.2
+System and metadata functions,Auto-increment column,INT IDENTITY,"GENERATED ALWAYS AS IDENTITY, or the older SERIAL pseudo-type",6.5
+System and metadata functions,Greatest/least across columns,(no direct equivalent before SQL Server 2022),GREATEST / LEAST,8.2

@@ -1,0 +1,15 @@
+﻿Group,Field,Entry,Sec.
+Identification,Database or wave,,17.4
+Identification,Cutover date and time,,16.4
+Identification,"Plan owner, and date last updated",,17.4
+Decision,"Rollback trigger criteria, agreed in advance",,16.7
+Decision,Who holds the authority to call it,,16.7
+Decision,Point of no return: the time after which rollback is no longer practical,,17.4
+Reverse path,Method,☐ Read-only SQL Server kept running   ☐ Reverse replication   ☐ Restore and replay   ☐ None,16.5
+Reverse path,How data created since cutover is carried back,,17.4
+Reverse path,"Where the data model has diverged: arrays, JSONB, MERGE or ON CONFLICT",,17.4
+Reverse path,"Time the reverse path takes, measured in the drill",,17.5
+Preconditions,SQL Server instance kept patched and running until,,16.5
+Preconditions,Licensing and support still valid for that period,☐ Confirmed,16.5
+Preconditions,Application build and connection strings for SQL Server still deployable,☐ Confirmed,16.5
+Preconditions,Backups of both platforms taken just before cutover: location,,17.4

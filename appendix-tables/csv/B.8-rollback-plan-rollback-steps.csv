@@ -1,0 +1,9 @@
+﻿Step,Owner (name),Planned,Done
+1. Call the rollback and announce it on the cutover channel,,,☐
+2. Stop writes to PostgreSQL,,,☐
+3. Capture the data changed since cutover,,,☐
+"4. Apply it to SQL Server, or confirm the reverse replication has caught up",,,☐
+5. Run the validation checks against SQL Server,,,☐
+"6. Redirect traffic, and restart the application tier",,,☐
+"7. Reopen writes, and confirm the application works",,,☐
+"8. Announce the result, and open the post-incident review",,,☐

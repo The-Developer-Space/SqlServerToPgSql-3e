@@ -1,0 +1,16 @@
+# Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
+# Listing 12.13  |  Section 12.9 Encryption at rest and in transit
+# Licence: MIT (see LICENSE).
+
+# postgresql.conf
+listen_addresses = '10.0.4.12'
+ssl = on
+ssl_cert_file = 'server.crt'
+ssl_key_file = 'server.key'
+ssl_min_protocol_version = 'TLSv1.2'
+
+# pg_hba.conf: encrypted connections from the application subnet only
+hostssl  orders  app_user  10.0.0.0/16  scram-sha-256
+
+# client connection string
+postgresql://app_user@db.example.com:5432/orders?sslmode=verify-full&sslrootcert=system

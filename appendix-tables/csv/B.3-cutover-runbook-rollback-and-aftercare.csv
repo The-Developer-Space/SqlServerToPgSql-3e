@@ -1,0 +1,6 @@
+﻿Group,Field,Entry,Sec.
+Rollback and aftercare,"Rollback trigger criteria: the conditions, agreed in advance, that halt or reverse the cutover",,16.7
+Rollback and aftercare,Reverse path,☐ Read-only snapshot of SQL Server   ☐ Reverse replication   ☐ None,16.5
+Rollback and aftercare,Final validation checklist reference,,7.6
+Rollback and aftercare,"Intensive monitoring window, and who staffs it",,16.4
+Rollback and aftercare,SQL Server decommissioning date,,16.5

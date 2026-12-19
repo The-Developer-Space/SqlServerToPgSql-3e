@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+__MACOSX/
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.apdisk
+Icon?
+*.icloud
+
+# Office and LibreOffice lock and temporary files
+.~lock.*#
+~$*
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor folders
+.idea/
+.vscode/
+*.swp

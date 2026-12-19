@@ -1,0 +1,23 @@
+﻿SQL Server,PostgreSQL,Notes
+"sys.dm_exec_sessions, sys.dm_exec_requests, sp_who2",pg_stat_activity,"One row per server process: state, query, xact_start, wait_event_type, wait_event (Section 13.3)."
+KILL spid,"pg_cancel_backend(pid), pg_terminate_backend(pid)",Cancel ends the current query and keeps the session. Terminate ends the session.
+"blocking_session_id, sys.dm_os_waiting_tasks",pg_blocking_pids(pid),"Returns the process IDs that block a session, whether they hold a conflicting lock or only wait ahead of it in the queue. The documentation prefers it to joining pg_locks to itself."
+sys.dm_tran_locks,pg_locks,"A row with granted false is a waiter, and waitstart says since when."
+sys.dm_tran_active_transactions,"xact_start in pg_stat_activity, pg_prepared_xacts",Sort by xact_start to find the oldest open transaction. pg_prepared_xacts lists transactions prepared for two-phase commit.
+sys.dm_exec_connections,"pg_stat_activity, pg_stat_ssl",client_addr is in pg_stat_activity. The encryption details of each connection are in pg_stat_ssl.
+sys.dm_exec_query_stats with sys.dm_exec_sql_text,pg_stat_statements,"calls, total_exec_time, mean_exec_time, rows, shared_blks_hit, shared_blks_read (Section 13.2). The module must be in shared_preload_libraries, and planning time is counted only if pg_stat_statements.track_planning is on, which it is not by default."
+sys.dm_exec_procedure_stats,pg_stat_user_functions,Counts nothing until track_functions is pl or all; the default is none.
+"sys.dm_exec_query_plan, actual execution plans","EXPLAIN, auto_explain",The statistics views do not keep plans (Section 15.4).
+Query Store,pg_stat_statements plus auto_explain,"There is no built-in history of plans over time, and no plan forcing (Sections 13.2 and 15.11)."
+sys.dm_os_wait_stats,wait_event_type and wait_event in pg_stat_activity,"Core PostgreSQL shows what each session is waiting on now and keeps no cumulative wait totals. A sampling extension such as pg_wait_sampling can build them. The pg_wait_events view, added in PostgreSQL 17, lists the possible events with descriptions (Section 13.4)."
+sys.dm_db_index_usage_stats,"pg_stat_user_indexes, pg_stat_user_tables","idx_scan and idx_tup_read for indexes, seq_scan and idx_scan for tables (Section 15.5)."
+sys.dm_db_stats_properties,"pg_stat_user_tables, pg_stats","last_analyze, last_autoanalyze, n_mod_since_analyze, n_live_tup, and n_dead_tup (Section 15.12)."
+sys.dm_db_missing_index_*,No counterpart in core,The documentation describes no missing-index views. Use EXPLAIN and the slow-query review of Section 15.5.
+sys.dm_io_virtual_file_stats,"pg_stat_io, pg_statio_user_tables","pg_stat_io arrived in PostgreSQL 16, with one row per backend type, object, and context."
+sys.dm_os_buffer_descriptors,pg_buffercache,An extension with one row per shared buffer. Install it with CREATE EXTENSION pg_buffercache.
+sys.dm_os_performance_counters,"pg_stat_database, pg_stat_checkpointer","xact_commit, xact_rollback, blks_hit, blks_read, deadlocks, temp_files. Since PostgreSQL 17, checkpoint counters are in pg_stat_checkpointer, not pg_stat_bgwriter."
+"sys.dm_db_index_physical_stats, sys.dm_db_partition_stats","pgstattuple, pg_relation_size",Bloat estimates are in Section 13.6.
+"DBCC SQLPERF(LOGSPACE), sys.dm_db_log_space_usage","pg_stat_wal, pg_ls_waldir()","pg_stat_wal counts WAL activity, and pg_ls_waldir() lists the files in the WAL directory. A stalled replication slot is a common reason that directory grows (Section 13.7)."
+sys.dm_hadr_database_replica_states,"pg_stat_replication on the primary, pg_stat_wal_receiver on the standby","sent_lsn, write_lsn, flush_lsn, replay_lsn, and the lag columns write_lag, flush_lag, replay_lag (Section 13.7)."
+msdb.dbo.backupset,pg_stat_archiver,"Core PostgreSQL keeps no backup history. This view shows WAL archiving only, and backup tools report on their own backups (Section 13.7)."
+percent_complete in sys.dm_exec_requests,"pg_stat_progress_vacuum, pg_stat_progress_create_index, and related views","Progress views also exist for analyze, cluster, repack, base backups, and copy."

@@ -1,0 +1,9 @@
+﻿Step,Owner (name),Planned,Done
+1. Announce the freeze window; put the application in read-only or maintenance mode if it supports one,,,☐
+2. Confirm replication lag is at or near zero,,,☐
+"3. Stop writes to SQL Server (application maintenance mode, or DENY INSERT, UPDATE, DELETE as the backstop), and re-run the lag check until it reads zero",,,☐
+4. Run the final validation pass and the sequence checks,,,☐
+"5. Redirect traffic: connection strings, DNS, or load balancer",,,☐
+6. Restart the application tier so every instance and connection pool uses the new target,,,☐
+"7. End the freeze window, and reverse the step 3 write restriction if it was applied in the database",,,☐
+8. Monitor through the intensive window with the migration team present,,,☐

@@ -1,0 +1,237 @@
+[
+ {
+  "if_you_used": "Three-part names (Db.dbo.Table)",
+  "in_postgresql": "Schemas in one database, postgres_fdw, or dblink. A connection cannot cross databases",
+  "sec": "3.1, 6.12"
+ },
+ {
+  "if_you_used": "Linked servers, OPENQUERY",
+  "in_postgresql": "Foreign data wrappers, starting with postgres_fdw",
+  "sec": "6.12"
+ },
+ {
+  "if_you_used": "SQL Server Agent jobs",
+  "in_postgresql": "pg_cron for single-step SQL, an external scheduler for workflows",
+  "sec": "10.2, 10.3"
+ },
+ {
+  "if_you_used": "Database Mail and Agent alerts",
+  "in_postgresql": "Nothing bundled. An alerting stack and a mail or chat integration",
+  "sec": "10.2, 13.9"
+ },
+ {
+  "if_you_used": "SSIS packages",
+  "in_postgresql": "A replacement ETL tool, plain SQL with COPY, or an orchestrator",
+  "sec": "10.5, 10.6"
+ },
+ {
+  "if_you_used": "SSRS, Power BI",
+  "in_postgresql": "Reports repointed at PostgreSQL after the driver change. Power BI queries PostgreSQL directly",
+  "sec": "10.9"
+ },
+ {
+  "if_you_used": "SSAS cubes, columnstore indexes",
+  "in_postgresql": "No core counterpart. Rebuild the model elsewhere, or use materialized views, partitioning, and extensions",
+  "sec": "10.9, 10.10"
+ },
+ {
+  "if_you_used": "CLR assemblies",
+  "in_postgresql": "PL/pgSQL, another procedural language such as PL/Python, or application code",
+  "sec": "9.2"
+ },
+ {
+  "if_you_used": "sp_execute_external_script, xp_cmdshell",
+  "in_postgresql": "PL/Python or an external service. Operating system calls move out of the database",
+  "sec": "9.2"
+ },
+ {
+  "if_you_used": "Service Broker",
+  "in_postgresql": "LISTEN and NOTIFY for light signals, a queue table with SKIP LOCKED or an external broker for durable messages",
+  "sec": "9.3, 8.12"
+ },
+ {
+  "if_you_used": "Distributed transactions (MSDTC)",
+  "in_postgresql": "Redesign around eventual consistency, or use PREPARE TRANSACTION with application orchestration",
+  "sec": "9.4"
+ },
+ {
+  "if_you_used": "Transactional replication",
+  "in_postgresql": "Logical replication",
+  "sec": "14.3"
+ },
+ {
+  "if_you_used": "Log shipping, database mirroring",
+  "in_postgresql": "Streaming replication with WAL archiving",
+  "sec": "14.2"
+ },
+ {
+  "if_you_used": "Always On availability groups",
+  "in_postgresql": "Streaming replication plus an automated failover tool, or the managed platform’s failover",
+  "sec": "14.5"
+ },
+ {
+  "if_you_used": "Backup, differential backup, point-in-time restore",
+  "in_postgresql": "Base backups with WAL archiving, usually through pgBackRest, WAL-G, or Barman",
+  "sec": "14.6"
+ },
+ {
+  "if_you_used": "DBCC CHECKDB",
+  "in_postgresql": "Data checksums, amcheck, pg_amcheck, and restore tests",
+  "sec": "13.11"
+ },
+ {
+  "if_you_used": "Maintenance plans, UPDATE STATISTICS, index rebuilds",
+  "in_postgresql": "Autovacuum and autoanalyze, then ANALYZE, REINDEX, and REPACK only when measurement says so",
+  "sec": "13.11, 15.6"
+ },
+ {
+  "if_you_used": "Query Store",
+  "in_postgresql": "pg_stat_statements",
+  "sec": "13.2"
+ },
+ {
+  "if_you_used": "Extended Events, Profiler",
+  "in_postgresql": "The server log, auto_explain, and pg_stat_statements",
+  "sec": "13.5, 13.10"
+ },
+ {
+  "if_you_used": "DMVs, sys. catalog views",
+  "in_postgresql": "The pg_catalog tables and the pg_stat_* views",
+  "sec": "A.5"
+ },
+ {
+  "if_you_used": "Wait statistics",
+  "in_postgresql": "Wait events in pg_stat_activity",
+  "sec": "13.4, A.10"
+ },
+ {
+  "if_you_used": "Resource Governor",
+  "in_postgresql": "Per-role settings, connection limits, and operating system cgroups",
+  "sec": "15.10"
+ },
+ {
+  "if_you_used": "tempdb",
+  "in_postgresql": "Temporary tables, temp_buffers, and temporary tablespaces",
+  "sec": "15.3"
+ },
+ {
+  "if_you_used": "sp_configure",
+  "in_postgresql": "postgresql.conf, ALTER SYSTEM, and ALTER ROLE ... SET",
+  "sec": "15.13"
+ },
+ {
+  "if_you_used": "Change Tracking, CDC",
+  "in_postgresql": "Logical decoding, or Debezium on top of it",
+  "sec": "7.2, 16.2"
+ },
+ {
+  "if_you_used": "Temporal (system-versioned) tables",
+  "in_postgresql": "Temporal constraints with WITHOUT OVERLAPS since PostgreSQL 18. History still needs triggers or an extension",
+  "sec": "3.15"
+ },
+ {
+  "if_you_used": "Graph tables, MATCH",
+  "in_postgresql": "Ordinary node and edge tables with recursive queries. No built-in graph syntax",
+  "sec": "3.6, 3.12"
+ },
+ {
+  "if_you_used": "Computed columns",
+  "in_postgresql": "Generated columns",
+  "sec": "6.3"
+ },
+ {
+  "if_you_used": "IDENTITY",
+  "in_postgresql": "Identity columns backed by sequences",
+  "sec": "6.5"
+ },
+ {
+  "if_you_used": "Indexed views",
+  "in_postgresql": "Materialized views, which are refreshed on demand, not maintained",
+  "sec": "6.7"
+ },
+ {
+  "if_you_used": "Partitioned tables",
+  "in_postgresql": "Declarative partitioning",
+  "sec": "3.9, 6.8"
+ },
+ {
+  "if_you_used": "Full-text search",
+  "in_postgresql": "tsvector, tsquery, and GIN indexes",
+  "sec": "3.10"
+ },
+ {
+  "if_you_used": "Table variables, table-valued parameters",
+  "in_postgresql": "Temporary tables, arrays, or JSON",
+  "sec": "8.10, 8.11"
+ },
+ {
+  "if_you_used": "MERGE, OUTPUT",
+  "in_postgresql": "MERGE, INSERT ... ON CONFLICT, and RETURNING",
+  "sec": "8.6"
+ },
+ {
+  "if_you_used": "Cursors",
+  "in_postgresql": "Set-based SQL, or a PL/pgSQL FOR loop",
+  "sec": "8.9"
+ },
+ {
+  "if_you_used": "DDL triggers, logon triggers",
+  "in_postgresql": "Event triggers",
+  "sec": "8.7"
+ },
+ {
+  "if_you_used": "sp_getapplock",
+  "in_postgresql": "Advisory locks",
+  "sec": "8.12, A.9"
+ },
+ {
+  "if_you_used": "Query hints",
+  "in_postgresql": "No hints in core. Restructure the query or set per-role parameters",
+  "sec": "8.3, 15.5"
+ },
+ {
+  "if_you_used": "FILESTREAM, FileTable",
+  "in_postgresql": "Object storage with a reference column",
+  "sec": "6.9"
+ },
+ {
+  "if_you_used": "In-Memory OLTP",
+  "in_postgresql": "No counterpart. Large shared_buffers, prepared statements, pooling, and UNLOGGED tables for staging",
+  "sec": "6.13"
+ },
+ {
+  "if_you_used": "Logins, users, role membership",
+  "in_postgresql": "Roles",
+  "sec": "12.2"
+ },
+ {
+  "if_you_used": "Windows authentication",
+  "in_postgresql": "GSSAPI or Kerberos, LDAP, or OAuth",
+  "sec": "12.3, 12.5"
+ },
+ {
+  "if_you_used": "Row-level security",
+  "in_postgresql": "CREATE POLICY. The syntax is different",
+  "sec": "12.6"
+ },
+ {
+  "if_you_used": "Always Encrypted",
+  "in_postgresql": "Application-level encryption, pgcrypto, or tokenization",
+  "sec": "12.7"
+ },
+ {
+  "if_you_used": "Transparent Data Encryption",
+  "in_postgresql": "Volume or storage encryption, plus TLS in transit",
+  "sec": "12.9"
+ },
+ {
+  "if_you_used": "SQL Server Audit",
+  "in_postgresql": "pgAudit",
+  "sec": "12.8"
+ },
+ {
+  "if_you_used": "Dynamic Data Masking",
+  "in_postgresql": "Masking views or a masking extension",
+  "sec": "12.11"
+ }
+]

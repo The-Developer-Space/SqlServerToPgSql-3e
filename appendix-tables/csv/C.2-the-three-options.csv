@@ -1,0 +1,7 @@
+﻿,Separate instances,"Separate databases, one instance","Separate schemas, one database"
+Isolation,"Full: compute, storage, roles","Storage/query isolated; compute, HA, and backups shared",None beyond grants; everything shared
+Cross-object query,Network-hop postgres_fdw only,Same-instance postgres_fdw only,"Ordinary SQL join, no extension needed"
+Role scope,Independent per instance,"Shared role, per-database grants","Shared role, per-schema grants"
+Backup/restore granularity,Fully independent,"One schedule, shared retention","One schedule, cannot isolate a schema"
+HA/failover granularity,Independent RPO/RTO per database,One shared RPO/RTO for all,One shared RPO/RTO for all
+Relative cost,Highest (N times baseline),Moderate,Lowest

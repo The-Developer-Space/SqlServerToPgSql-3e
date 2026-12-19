@@ -1,0 +1,62 @@
+[
+ {
+  "sec": "4.8",
+  "database": "All three",
+  "what_the_example_shows": "OrdersDB scores low: Wave 1, lift-and-shift. ReportingDB scores medium because of its SSIS package and direct SSRS and Power BI connections: Wave 2, partial re-architecture. BillingDB scores high, with a CLR assembly, a Service Broker queue, and Always Encrypted columns: provisionally Wave 3, subject to the payment connector question"
+ },
+ {
+  "sec": "5.8",
+  "database": "All three",
+  "what_the_example_shows": "OrdersDB and ReportingDB land on managed DBaaS from the provider already in use, sized differently. BillingDB’s compliance question constrains it toward self-managed or a dedicated deployment"
+ },
+ {
+  "sec": "C.3, C.4",
+  "database": "All three",
+  "what_the_example_shows": "OrdersDB and ReportingDB share one instance as separate databases. BillingDB gets its own dedicated instance"
+ },
+ {
+  "sec": "6.10",
+  "database": "OrdersDB",
+  "what_the_example_shows": "The order header table converts end to end: identity, computed column, default, cascading foreign key, and index"
+ },
+ {
+  "sec": "7.10",
+  "database": "OrdersDB",
+  "what_the_example_shows": "A full dump and reload on every test pass: bcp export, COPY load, a deferrable foreign key, then row counts, a checksum, a spot check near midnight, and the orphaned key check"
+ },
+ {
+  "sec": "8.16",
+  "database": "BillingDB",
+  "what_the_example_shows": "The CLR tax function becomes PL/pgSQL, because it must stay inside the order transaction. The Service Broker payment queue moves to pgmq, because the messages represent money movement. Both get pgTAP tests"
+ },
+ {
+  "sec": "10.7",
+  "database": "ReportingDB",
+  "what_the_example_shows": "The SSIS package becomes a postgres_fdw extraction step plus dbt models, scheduled with pg_cron"
+ },
+ {
+  "sec": "12.10",
+  "database": "BillingDB",
+  "what_the_example_shows": "The Always Encrypted columns turn out to hold tokens already, so they need column-level access control and encryption in transit and at rest"
+ },
+ {
+  "sec": "14.9",
+  "database": "ReportingDB",
+  "what_the_example_shows": "A primary, a hot standby, and a dedicated read replica for Power BI. The replicas also cover OrdersDB, because the two share an instance"
+ },
+ {
+  "sec": "15.9",
+  "database": "Order history query",
+  "what_the_example_shows": "A slow query after cutover is traced with pg_stat_statements and EXPLAIN to a skipped ANALYZE after the load"
+ },
+ {
+  "sec": "16.8",
+  "database": "OrdersDB",
+  "what_the_example_shows": "CDC synchronization, a one-week soak-in with read-only validation, and a runbook rehearsed twice. The second rehearsal caught a job still pointing at the SQL Server connection string"
+ },
+ {
+  "sec": "17.9",
+  "database": "All three",
+  "what_the_example_shows": "OrdersDB closes uneventfully. ReportingDB shows a currency conversion rounding error that a stakeholder notices. BillingDB drills its rollback twice and delays decommissioning two months to cover a full quarterly billing cycle"
+ }
+]

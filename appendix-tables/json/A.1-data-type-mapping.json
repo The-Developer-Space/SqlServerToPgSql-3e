@@ -1,0 +1,162 @@
+[
+ {
+  "sql_server": "BIT",
+  "postgresql": "BOOLEAN",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "TINYINT",
+  "postgresql": "SMALLINT",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "SMALLINT / INT / BIGINT",
+  "postgresql": "SMALLINT / INTEGER / BIGINT",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "DECIMAL(p,s) / NUMERIC(p,s)",
+  "postgresql": "NUMERIC(p,s)",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "MONEY / SMALLMONEY",
+  "postgresql": "NUMERIC(19,4) / NUMERIC(10,4) (preferred)",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "FLOAT / FLOAT(n), n above 24",
+  "postgresql": "DOUBLE PRECISION",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "REAL / FLOAT(n), n up to 24",
+  "postgresql": "REAL",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "DATE",
+  "postgresql": "DATE",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "TIME(p)",
+  "postgresql": "TIME(p)",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "DATETIME2(p)",
+  "postgresql": "TIMESTAMP(p)",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "DATETIME",
+  "postgresql": "TIMESTAMP(3)",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "SMALLDATETIME",
+  "postgresql": "TIMESTAMP(0)",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "DATETIMEOFFSET(p)",
+  "postgresql": "TIMESTAMP(p) WITH TIME ZONE",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "CHAR(n) / NCHAR(n)",
+  "postgresql": "CHAR(n)",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "VARCHAR(n) / NVARCHAR(n)",
+  "postgresql": "VARCHAR(n)",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "VARCHAR(MAX) / NVARCHAR(MAX)",
+  "postgresql": "TEXT",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "TEXT / NTEXT",
+  "postgresql": "TEXT",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "BINARY(n) / VARBINARY(n) / VARBINARY(MAX) / IMAGE",
+  "postgresql": "BYTEA",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "UNIQUEIDENTIFIER",
+  "postgresql": "UUID",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "ROWVERSION / TIMESTAMP",
+  "postgresql": "No equivalent; xmin or a version column",
+  "sec": "6.2"
+ },
+ {
+  "sql_server": "XML",
+  "postgresql": "XML, or JSONB for structured data only",
+  "sec": "6.2"
+ },
+ {
+  "sql_server": "JSON (SQL Server 2025)",
+  "postgresql": "JSONB",
+  "sec": "8.3"
+ },
+ {
+  "sql_server": "VECTOR(n)",
+  "postgresql": "vector(n) (pgvector)",
+  "sec": "2.9"
+ },
+ {
+  "sql_server": "HIERARCHYID",
+  "postgresql": "No equivalent; ltree or a recursive CTE",
+  "sec": "6.2"
+ },
+ {
+  "sql_server": "SQL_VARIANT",
+  "postgresql": "No equivalent; a concrete type or jsonb",
+  "sec": "6.2"
+ },
+ {
+  "sql_server": "GEOMETRY / GEOGRAPHY",
+  "postgresql": "PostGIS geometry / geography",
+  "sec": "6.2"
+ },
+ {
+  "sql_server": "SYSNAME",
+  "postgresql": "VARCHAR(128) NOT NULL",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "CURSOR",
+  "postgresql": "REFCURSOR",
+  "sec": "8.9"
+ },
+ {
+  "sql_server": "TABLE (table variable)",
+  "postgresql": "No equivalent",
+  "sec": "8.11"
+ },
+ {
+  "sql_server": "Alias type (CREATE TYPE ... FROM)",
+  "postgresql": "CREATE DOMAIN",
+  "sec": "3.11"
+ },
+ {
+  "sql_server": "CLR user-defined type",
+  "postgresql": "No equivalent",
+  "sec": "9.2"
+ },
+ {
+  "sql_server": "IDENTITY (column property)",
+  "postgresql": "GENERATED ... AS IDENTITY",
+  "sec": "6.5"
+ }
+]

@@ -1,0 +1,12 @@
+# Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
+# Listing 14.5  |  Section 14.5 Automated failover
+# Licence: MIT (see LICENSE).
+
+# libpq, psql, psycopg
+postgresql://pg1:5432,pg2:5432/orders?target_session_attrs=read-write
+
+# Npgsql (.NET)
+Host=pg1,pg2;Database=orders;Target Session Attributes=Primary
+
+# pgJDBC (Java)
+jdbc:postgresql://pg1:5432,pg2:5432/orders?targetServerType=primary

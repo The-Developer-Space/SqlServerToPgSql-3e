@@ -1,0 +1,37 @@
+﻿Group,Field,Entry,Sec.
+Identification,Database name,,17.7
+Identification,Cutover date,,17.1
+Identification,"Record owner, and date written",,17.7
+Correctness validation,Validation window: start and end,,17.2
+Correctness validation,Longer-cycle workloads seen in the window,☐ Month-end   ☐ Quarterly   ☐ Annual   ☐ None yet,17.2
+Correctness validation,Validation job confirmed to read the PostgreSQL target (connection string checked),☐ Yes,17.2
+Correctness validation,"Anomalies against the trailing pattern, and their cause",,17.2
+Correctness validation,"Reports a stakeholder flagged as wrong, and how each was resolved",,17.2
+Performance validation,SQL Server baseline: source and period,,17.3
+Performance validation,Comparison method (for example the pg_stat_statements query set),,17.3
+Performance validation,"Latency at p95 and p99: SQL Server, then PostgreSQL",,17.3
+Performance validation,"Throughput: SQL Server, then PostgreSQL",,17.3
+Performance validation,"Open regressions, with issue references",,17.3
+Rollback,Rollback documentation: location and as-of date,,17.4
+Rollback,"Divergence from a portable state (arrays, JSONB, MERGE or ON CONFLICT)",,17.4
+Rollback,SQL Server infrastructure and licensing that would need to be re-provisioned,,17.4
+Rollback,Data created since cutover that a reverse migration would carry,,17.4
+Rollback,"Rollback drill: date, and whether the reverse scripts still apply to the current schema",,17.5
+SQL Server decommissioning,Decommissioning date,☐ Planned   ☐ Actual   Date:,17.6
+SQL Server decommissioning,Reason for any extension,,17.6
+SQL Server decommissioning,"Application inventory re-checked for low-frequency dependencies (monthly jobs, macros)",☐ Done,17.6
+SQL Server decommissioning,"Final full backup: location, date, and retention period",,17.6
+SQL Server decommissioning,Original business-case approver told about the licensing outcome,☐ Done,17.6
+Documentation and retrospective,Consolidated operational reference: location,,17.7
+Documentation and retrospective,Artifacts consolidated into it,☐ B.1 assessment   ☐ B.2 platform decision   ☐ Schema conversion notes   ☐ Security configuration   ☐ HA topology   ☐ B.3 cutover runbook,17.7
+Documentation and retrospective,"What took longer than the complexity score predicted, and why",,17.8
+Documentation and retrospective,"Which AI-assisted conversion approaches earned their keep, and which did not",,17.8
+Documentation and retrospective,What to change in schema conversion next time,,17.8
+Documentation and retrospective,Changes to the next wave’s sequencing,,17.8
+Done when,"Correctness validation has run clean for a defined window, including any longer-cycle workload",☐ Confirmed   Date:,17.10
+Done when,"Performance meets or beats the SQL Server baseline, with no accepted regression",☐ Confirmed   Date:,17.10
+Done when,"Rollback documentation exists, is honest, and has been drilled once",☐ Confirmed   Date:,17.10
+Done when,"SQL Server is decommissioned on schedule, or its extension has a documented reason",☐ Confirmed   Date:,17.10
+Done when,Every documentation artifact is consolidated into one operational reference,☐ Confirmed   Date:,17.10
+Done when,The retrospective is written down,☐ Confirmed   Date:,17.10
+Done when,"Approved by, and date",,17.10

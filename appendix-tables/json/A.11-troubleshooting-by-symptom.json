@@ -1,0 +1,102 @@
+[
+ {
+  "symptom": "A query that was fast in SQL Server is slow",
+  "likely_cause": "Stale statistics, a missing or different index, an implicit cast, or a generic plan",
+  "first_check": "EXPLAIN (ANALYZE, BUFFERS), then ANALYZE the table (15.4, 15.11)"
+ },
+ {
+  "symptom": "Duplicate key errors right after a bulk load",
+  "likely_cause": "A sequence was not moved past the loaded identity values",
+  "first_check": "Compare max(id) with the sequence, then setval (6.5)"
+ },
+ {
+  "symptom": "relation does not exist for a table that is there",
+  "likely_cause": "A mixed-case name created with quotes",
+  "first_check": "List the exact name in pg_class (3.5)"
+ },
+ {
+  "symptom": "Row counts match but totals differ",
+  "likely_cause": "Trailing spaces, case, rounding, or time zone handling",
+  "first_check": "Run the type-fidelity spot checks (7.8, A.6)"
+ },
+ {
+  "symptom": "Sort order or LIKE results differ",
+  "likely_cause": "A different collation, or a changed collation library",
+  "first_check": "Check the database and column collation (3.13)"
+ },
+ {
+  "symptom": "A report fails or returns nothing for the application role",
+  "likely_cause": "A missing privilege, a default PUBLIC privilege, or row-level security with no policy",
+  "first_check": "Test as the application role (12.2, 12.6)"
+ },
+ {
+  "symptom": "A migrated procedure fails for other users",
+  "likely_cause": "It runs with the caller’s privileges, not the owner’s",
+  "first_check": "Check SECURITY DEFINER and the grants (12.2)"
+ },
+ {
+  "symptom": "too many connections",
+  "likely_cause": "No pooler between the application and the server",
+  "first_check": "Count pg_stat_activity by state, then add a pooler (15.2)"
+ },
+ {
+  "symptom": "Sessions wait on each other",
+  "likely_cause": "A transaction left open, or updates in different orders",
+  "first_check": "pg_stat_activity, pg_locks, pg_blocking_pids (13.3, A.9)"
+ },
+ {
+  "symptom": "Errors 40P01 or 40001 in the application",
+  "likely_cause": "Deadlocks, or Repeatable Read and Serializable conflicts",
+  "first_check": "Add a retry of the whole transaction (9.5)"
+ },
+ {
+  "symptom": "Disk fills on the primary",
+  "likely_cause": "An inactive replication slot, or failing WAL archiving",
+  "first_check": "pg_replication_slots, pg_stat_archiver (14.2)"
+ },
+ {
+  "symptom": "A table keeps growing though rows are deleted",
+  "likely_cause": "Dead rows that vacuum cannot remove, usually behind an old transaction",
+  "first_check": "n_dead_tup, the oldest open transaction (13.3, 13.6)"
+ },
+ {
+  "symptom": "Autovacuum runs all the time",
+  "likely_cause": "A bulk change outran its settings",
+  "first_check": "Per-table settings and cost limits (15.6)"
+ },
+ {
+  "symptom": "Commits are slow",
+  "likely_cause": "Slow WAL flush, or a synchronous standby",
+  "first_check": "Wait events WALSync and SyncRep (A.10, 14.2)"
+ },
+ {
+  "symptom": "Replication lag keeps growing",
+  "likely_cause": "A slow standby, a long query on the standby, or a busy slot",
+  "first_check": "pg_stat_replication lag columns (13.7)"
+ },
+ {
+  "symptom": "The application errors after a failover",
+  "likely_cause": "Existing connections do not follow the new primary",
+  "first_check": "Check the endpoint and pooler (14.5)"
+ },
+ {
+  "symptom": "Wrong times in reports",
+  "likely_cause": "Session time zone, or text parsed as timestamp with no zone",
+  "first_check": "SHOW TimeZone, the column type (3.11)"
+ },
+ {
+  "symptom": "A query is fast, then slow after a few runs",
+  "likely_cause": "A prepared statement switched to a generic plan",
+  "first_check": "plan_cache_mode (15.11)"
+ },
+ {
+  "symptom": "A query with a leading-wildcard LIKE is slow",
+  "likely_cause": "No ordinary index can serve it",
+  "first_check": "A trigram index (A.6)"
+ },
+ {
+  "symptom": "A settings change has no effect",
+  "likely_cause": "It needs a reload or a restart, or a role setting overrides it",
+  "first_check": "pg_settings context and source (15.13)"
+ }
+]

@@ -1,0 +1,32 @@
+﻿Group,Field,Entry,Sec.
+Identification,Database name,,4.2
+Identification,SQL Server instance and host,,4.2
+Identification,Owning team and operational owner,,4.2
+Identification,"Assessed by, and date",,4.7
+Source version,Engine version (ProductMajorVersion),,4.2
+Source version,Compatibility level (compatibility_level),☐ 130   ☐ 140   ☐ 150   ☐ 160   ☐ 170   ☐ Other:,4.2
+Source version,"Engine support end date, and whether it falls inside the migration window",,1.1
+Source version,Collation (collation_name),,3.13
+Schema inventory,Size and growth rate,,4.2
+Schema inventory,"Table, view, and routine counts",,4.2
+Schema inventory,Date the catalog queries were run,,4.2
+Schema inventory,SQL Server features in use,☐ CLR assemblies   ☐ Service Broker   ☐ Linked servers   ☐ Partitioned tables   ☐ Temporal tables   ☐ Replication   ☐ FILESTREAM or FileTable   ☐ Always Encrypted   ☐ Distributed transactions   ☐ Ledger tables   ☐ Vector type   ☐ Other:,4.3
+Schema inventory,Agent jobs and SSIS packages: count and owner,,4.3
+Application and integration inventory,"Applications and services that connect (application_name, host_name)",,4.2
+Application and integration inventory,Reports and BI tools,,4.2
+Application and integration inventory,Scheduled jobs and macros that read the database directly,,4.2
+Application and integration inventory,Telemetry window used,☐ A full business cycle   ☐ Includes month-end,4.2
+Application and integration inventory,"Dependencies found only through telemetry, not the org chart",,4.2
+Operational inventory,"Owner of backup verification, patching, and on-call",,4.2
+Operational inventory,"Authors of the SSIS packages, and whether they are still at the organization",,4.2
+Complexity and strategy,Complexity score,☐ Low   ☐ Medium   ☐ High,4.3
+Complexity and strategy,High-complexity features driving the score (name each),,4.3
+Complexity and strategy,Strategy,"☐ Lift-and-shift   ☐ Lift-and-shift with re-architecture hot spots   ☐ Babelfish first, convert later",4.4
+Complexity and strategy,"Re-architecture hot spots (a table to partition, a delimited column to an array, XML to JSONB)",,4.4
+Complexity and strategy,Factors that tipped the strategy,,4.4
+Sequencing,Wave,☐ 1   ☐ 2   ☐ 3   ☐ Not yet   ☐ Not this one,4.5
+Sequencing,Databases that must move in the same wave (shared infrastructure),,4.5
+Sequencing,"Reason, if not yet or not this one",,4.6
+Sequencing,Date to revisit the decision,,4.6
+Handoff,Where this record is kept,,4.7
+Handoff,"Reviewed by, and date",,4.7

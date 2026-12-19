@@ -1,0 +1,443 @@
+[
+ {
+  "group": "Query structure and pagination",
+  "feature": "First N rows",
+  "sql_server": "TOP n (after SELECT)",
+  "postgresql": "LIMIT n (at the end of the query)",
+  "sec": "8.3"
+ },
+ {
+  "group": "Query structure and pagination",
+  "feature": "Skip/take pagination",
+  "sql_server": "OFFSET n ROWS FETCH NEXT m ROWS ONLY",
+  "postgresql": "LIMIT m OFFSET n, or the same OFFSET ... FETCH syntax",
+  "sec": "8.3"
+ },
+ {
+  "group": "Query structure and pagination",
+  "feature": "Include ties at the cutoff",
+  "sql_server": "TOP n WITH TIES (requires ORDER BY)",
+  "postgresql": "FETCH FIRST n ROWS WITH TIES (PostgreSQL 13+, requires ORDER BY)",
+  "sec": "8.3"
+ },
+ {
+  "group": "Query structure and pagination",
+  "feature": "Statement terminator",
+  "sql_server": "; optional except before certain statements",
+  "postgresql": "; required between statements",
+  "sec": "8.3"
+ },
+ {
+  "group": "Query structure and pagination",
+  "feature": "NULL sort position",
+  "sql_server": "Nulls first ascending, last descending; no control clause",
+  "postgresql": "Nulls last ascending, first descending; NULLS FIRST / NULLS LAST overrides",
+  "sec": "8.3"
+ },
+ {
+  "group": "Query structure and pagination",
+  "feature": "Row-limiting on UPDATE/DELETE",
+  "sql_server": "TOP (n) in the statement",
+  "postgresql": "No direct equivalent; WHERE id IN (SELECT id ... LIMIT n)",
+  "sec": "8.3"
+ },
+ {
+  "group": "Identifiers, quoting, and literals",
+  "feature": "Quoted identifiers",
+  "sql_server": "[bracketed]",
+  "postgresql": "\"double quoted\"",
+  "sec": "3.5, 8.3"
+ },
+ {
+  "group": "Identifiers, quoting, and literals",
+  "feature": "String literals",
+  "sql_server": "Single quotes; double quotes depend on QUOTED_IDENTIFIER",
+  "postgresql": "Single quotes only; double quotes always mean an identifier",
+  "sec": "8.3"
+ },
+ {
+  "group": "Identifiers, quoting, and literals",
+  "feature": "Escaping a quote inside a string",
+  "sql_server": "'' (doubled)",
+  "postgresql": "'' (doubled), or dollar quoting ($$...$$)",
+  "sec": "8.3"
+ },
+ {
+  "group": "Identifiers, quoting, and literals",
+  "feature": "Default object schema",
+  "sql_server": "dbo",
+  "postgresql": "public",
+  "sec": "8.3"
+ },
+ {
+  "group": "Identifiers, quoting, and literals",
+  "feature": "Pattern matching operator",
+  "sql_server": "LIKE only, wildcards % and _",
+  "postgresql": "LIKE / ILIKE, SIMILAR TO, or POSIX regex with ~",
+  "sec": "8.3"
+ },
+ {
+  "group": "Identifiers, quoting, and literals",
+  "feature": "Cross-database query",
+  "sql_server": "DB.dbo.Table",
+  "postgresql": "postgres_fdw or dblink",
+  "sec": "3.1"
+ },
+ {
+  "group": "Temporary objects and variables",
+  "feature": "Session-scoped temp table",
+  "sql_server": "#temp",
+  "postgresql": "CREATE TEMP TABLE; ON COMMIT DROP limits it to a transaction",
+  "sec": "8.10"
+ },
+ {
+  "group": "Temporary objects and variables",
+  "feature": "Cross-session temp table",
+  "sql_server": "##temp (global temp table)",
+  "postgresql": "No equivalent; an UNLOGGED table with manual cleanup, or a real table",
+  "sec": "8.10"
+ },
+ {
+  "group": "Temporary objects and variables",
+  "feature": "Table variable",
+  "sql_server": "@table TABLE (...)",
+  "postgresql": "No table variable; use a temp table, a CTE, or an array",
+  "sec": "8.10"
+ },
+ {
+  "group": "Temporary objects and variables",
+  "feature": "Scalar variables outside a function",
+  "sql_server": "DECLARE @x INT = 1; in a script or batch",
+  "postgresql": "None outside PL/pgSQL; use a DO block, or psql \\set",
+  "sec": "8.4"
+ },
+ {
+  "group": "Temporary objects and variables",
+  "feature": "Table-valued function",
+  "sql_server": "Inline or multi-statement TVF",
+  "postgresql": "RETURNS TABLE (...) or RETURNS SETOF, called in FROM",
+  "sec": "8.5"
+ },
+ {
+  "group": "Temporary objects and variables",
+  "feature": "Table-valued parameter",
+  "sql_server": "@param MyTableType READONLY",
+  "postgresql": "No equivalent; an array, a jsonb parameter, or a temp table",
+  "sec": "8.11"
+ },
+ {
+  "group": "Temporary objects and variables",
+  "feature": "Synonym",
+  "sql_server": "CREATE SYNONYM",
+  "postgresql": "No synonym object; use a view, or adjust search_path",
+  "sec": "8.3"
+ },
+ {
+  "group": "Joins, pivoting, and set-oriented DML",
+  "feature": "Correlated derived table",
+  "sql_server": "CROSS APPLY / OUTER APPLY",
+  "postgresql": "LATERAL join: CROSS JOIN LATERAL, or LEFT JOIN LATERAL ... ON true",
+  "sec": "8.3"
+ },
+ {
+  "group": "Joins, pivoting, and set-oriented DML",
+  "feature": "Pivot rows to columns",
+  "sql_server": "PIVOT operator",
+  "postgresql": "No operator; conditional aggregation, or crosstab() (tablefunc)",
+  "sec": "8.3"
+ },
+ {
+  "group": "Joins, pivoting, and set-oriented DML",
+  "feature": "Unpivot columns to rows",
+  "sql_server": "UNPIVOT operator",
+  "postgresql": "UNNEST combined with VALUES, or a manual UNION ALL",
+  "sec": "8.3"
+ },
+ {
+  "group": "Joins, pivoting, and set-oriented DML",
+  "feature": "UPDATE with a join",
+  "sql_server": "UPDATE t SET x = s.y FROM t JOIN s ON ...",
+  "postgresql": "UPDATE t SET x = s.y FROM s WHERE ...; the join condition moves to WHERE",
+  "sec": "8.3"
+ },
+ {
+  "group": "Joins, pivoting, and set-oriented DML",
+  "feature": "DELETE with a join",
+  "sql_server": "DELETE t FROM t JOIN s ON t.id = s.id WHERE ...",
+  "postgresql": "DELETE FROM t USING s WHERE t.id = s.id AND ...",
+  "sec": "8.3"
+ },
+ {
+  "group": "Joins, pivoting, and set-oriented DML",
+  "feature": "Upsert",
+  "sql_server": "MERGE",
+  "postgresql": "MERGE (PostgreSQL 15+), or INSERT ... ON CONFLICT DO UPDATE (preferred for simple upserts)",
+  "sec": "8.6"
+ },
+ {
+  "group": "Joins, pivoting, and set-oriented DML",
+  "feature": "Row-level change output",
+  "sql_server": "OUTPUT inserted.*, deleted.*",
+  "postgresql": "RETURNING, or RETURNING OLD.* / NEW.* (PostgreSQL 18+)",
+  "sec": "8.6"
+ },
+ {
+  "group": "Joins, pivoting, and set-oriented DML",
+  "feature": "Explicit identity value on insert",
+  "sql_server": "SET IDENTITY_INSERT t ON",
+  "postgresql": "OVERRIDING SYSTEM VALUE (only for GENERATED ALWAYS columns)",
+  "sec": "6.5"
+ },
+ {
+  "group": "Joins, pivoting, and set-oriented DML",
+  "feature": "Boolean values in WHERE",
+  "sql_server": "WHERE status = 1 (BIT is compared, not evaluated)",
+  "postgresql": "WHERE status / WHERE NOT status",
+  "sec": "8.3"
+ },
+ {
+  "group": "Joins, pivoting, and set-oriented DML",
+  "feature": "Recursive CTE",
+  "sql_server": "WITH cte AS (...)",
+  "postgresql": "WITH RECURSIVE cte AS (...) (keyword required)",
+  "sec": "3.12"
+ },
+ {
+  "group": "Joins, pivoting, and set-oriented DML",
+  "feature": "Insert or return the existing row",
+  "sql_server": "IF NOT EXISTS ... INSERT, then SELECT",
+  "postgresql": "INSERT ... ON CONFLICT DO SELECT ... RETURNING (PostgreSQL 19+)",
+  "sec": "8.6"
+ },
+ {
+  "group": "Procedural control flow, batches, and dynamic SQL",
+  "feature": "Script batch separator",
+  "sql_server": "GO (client-side; variables don’t survive it)",
+  "postgresql": "Not applicable; there is no batch concept",
+  "sec": "8.14"
+ },
+ {
+  "group": "Procedural control flow, batches, and dynamic SQL",
+  "feature": "Looping",
+  "sql_server": "WHILE ... BREAK / CONTINUE",
+  "postgresql": "LOOP / EXIT / CONTINUE, in PL/pgSQL only",
+  "sec": "8.4"
+ },
+ {
+  "group": "Procedural control flow, batches, and dynamic SQL",
+  "feature": "Structured error handling",
+  "sql_server": "BEGIN TRY ... BEGIN CATCH ... END CATCH",
+  "postgresql": "BEGIN ... EXCEPTION WHEN ... THEN ... END, in PL/pgSQL only",
+  "sec": "8.8"
+ },
+ {
+  "group": "Procedural control flow, batches, and dynamic SQL",
+  "feature": "Dynamic SQL",
+  "sql_server": "EXEC(@sql), or sp_executesql",
+  "postgresql": "EXECUTE format(...) USING ..., in PL/pgSQL",
+  "sec": "8.8"
+ },
+ {
+  "group": "Procedural control flow, batches, and dynamic SQL",
+  "feature": "Raise a custom error/message",
+  "sql_server": "RAISERROR / THROW",
+  "postgresql": "RAISE EXCEPTION, RAISE WARNING, RAISE NOTICE, inside PL/pgSQL",
+  "sec": "8.8"
+ },
+ {
+  "group": "Procedural control flow, batches, and dynamic SQL",
+  "feature": "Get the caught error’s message",
+  "sql_server": "ERROR_MESSAGE()",
+  "postgresql": "SQLERRM, referenced inside the EXCEPTION WHEN ... THEN block",
+  "sec": "8.8"
+ },
+ {
+  "group": "Procedural control flow, batches, and dynamic SQL",
+  "feature": "Get the caught error’s code",
+  "sql_server": "ERROR_NUMBER()",
+  "postgresql": "SQLSTATE, a five-character code, not a number",
+  "sec": "8.8"
+ },
+ {
+  "group": "Procedural control flow, batches, and dynamic SQL",
+  "feature": "Get the line number where the error occurred",
+  "sql_server": "ERROR_LINE()",
+  "postgresql": "No equivalent",
+  "sec": "8.8"
+ },
+ {
+  "group": "Procedural control flow, batches, and dynamic SQL",
+  "feature": "Get the error’s severity",
+  "sql_server": "ERROR_SEVERITY()",
+  "postgresql": "No equivalent after the fact; the level is chosen at RAISE",
+  "sec": "8.8"
+ },
+ {
+  "group": "Transactions",
+  "feature": "Start / commit / roll back",
+  "sql_server": "BEGIN TRAN / COMMIT / ROLLBACK",
+  "postgresql": "BEGIN / COMMIT / ROLLBACK",
+  "sec": "8.12"
+ },
+ {
+  "group": "Transactions",
+  "feature": "Savepoints",
+  "sql_server": "SAVE TRAN name / ROLLBACK TRAN name",
+  "postgresql": "SAVEPOINT name / ROLLBACK TO SAVEPOINT name",
+  "sec": "8.12"
+ },
+ {
+  "group": "Transactions",
+  "feature": "Isolation level",
+  "sql_server": "SET TRANSACTION ISOLATION LEVEL ..., plus NOLOCK hints",
+  "postgresql": "Same statement; READ UNCOMMITTED behaves as READ COMMITTED",
+  "sec": "3.2"
+ },
+ {
+  "group": "Transactions",
+  "feature": "DDL inside a transaction",
+  "sql_server": "Limited; many operations aren’t fully transactional",
+  "postgresql": "Fully transactional; most DDL can be rolled back",
+  "sec": "8.12"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Create or replace a routine",
+  "sql_server": "CREATE OR ALTER PROCEDURE (SQL Server 2016 SP1+)",
+  "postgresql": "CREATE OR REPLACE; the name and argument types can’t change",
+  "sec": "3.15"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Drop only if present",
+  "sql_server": "DROP TABLE IF EXISTS (SQL Server 2016+)",
+  "postgresql": "DROP TABLE IF EXISTS, same syntax; a notice is issued if absent",
+  "sec": "3.15"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Create a table from a query",
+  "sql_server": "SELECT ... INTO #t FROM ...",
+  "postgresql": "CREATE TABLE t AS SELECT ..., preferred over SELECT INTO",
+  "sec": "8.10"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Empty a table",
+  "sql_server": "TRUNCATE TABLE; resets the identity counter",
+  "postgresql": "TRUNCATE; add RESTART IDENTITY to reset sequences",
+  "sec": "8.3"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Rename a table or column",
+  "sql_server": "sp_rename 'old', 'new' ('COLUMN' for columns)",
+  "postgresql": "ALTER TABLE ... RENAME TO, or RENAME COLUMN ... TO",
+  "sec": "8.3"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Sequence value",
+  "sql_server": "NEXT VALUE FOR seq",
+  "postgresql": "nextval('seq'); also currval and setval",
+  "sec": "6.5"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Reseed an identity value",
+  "sql_server": "DBCC CHECKIDENT (t, RESEED, n); next is n + increment (n if truncated)",
+  "postgresql": "RESTART WITH n: next is n; setval('seq', n): n + increment",
+  "sec": "6.5"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Computed column",
+  "sql_server": "AS (expr), optionally PERSISTED",
+  "postgresql": "GENERATED ALWAYS AS (expr) STORED, or VIRTUAL (PostgreSQL 18+)",
+  "sec": "6.3"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Bulk load a file",
+  "sql_server": "BULK INSERT, bcp",
+  "postgresql": "COPY, or psql \\copy",
+  "sec": "7.3"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Linked server query",
+  "sql_server": "[Srv].[Db].[Schema].[Table], OPENQUERY",
+  "postgresql": "postgres_fdw, or dblink for occasional calls",
+  "sec": "6.12"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Switch database",
+  "sql_server": "USE dbname;",
+  "postgresql": "No statement; reconnect with psql \\c dbname",
+  "sec": "8.3"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Print a message",
+  "sql_server": "PRINT 'text'",
+  "postgresql": "RAISE NOTICE 'text' in PL/pgSQL; \\echo in psql",
+  "sec": "8.8"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Output parameter",
+  "sql_server": "@p INT OUTPUT",
+  "postgresql": "OUT or INOUT parameter; CALL returns one row",
+  "sec": "8.5"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Run a procedure",
+  "sql_server": "EXEC proc @a, @b",
+  "postgresql": "CALL proc(a, b)",
+  "sec": "8.5"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Assign a variable",
+  "sql_server": "SET @v = expr, or SELECT @v = expr",
+  "postgresql": "v := expr, or SELECT expr INTO v",
+  "sec": "8.4"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Conditional block",
+  "sql_server": "IF ... ELSE IF ...",
+  "postgresql": "IF ... ELSIF ... END IF",
+  "sec": "8.4"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Pause execution",
+  "sql_server": "WAITFOR DELAY '00:00:05'",
+  "postgresql": "pg_sleep(5)",
+  "sec": "8.14"
+ },
+ {
+  "group": "Statements and object management",
+  "feature": "Row-count messages",
+  "sql_server": "SET NOCOUNT ON",
+  "postgresql": "Not needed; delete it",
+  "sec": "8.14"
+ },
+ {
+  "group": "Query hints and optimizer control",
+  "feature": "Table hints",
+  "sql_server": "WITH (NOLOCK), WITH (INDEX(...)), WITH (FORCESEEK)",
+  "postgresql": "No hint syntax; fix statistics or indexes. NOLOCK is rarely needed under MVCC",
+  "sec": "3.2, 8.3"
+ },
+ {
+  "group": "Query hints and optimizer control",
+  "feature": "Join and query hints",
+  "sql_server": "OPTION (HASH JOIN), OPTION (MAXDOP n), OPTION (RECOMPILE)",
+  "postgresql": "No hint syntax; pg_hint_plan, or pg_plan_advice (PostgreSQL 19)",
+  "sec": "8.3, 15.5"
+ }
+]

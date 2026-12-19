@@ -1,0 +1,48 @@
+﻿If you used,In PostgreSQL,Sec.
+Three-part names (Db.dbo.Table),"Schemas in one database, postgres_fdw, or dblink. A connection cannot cross databases","3.1, 6.12"
+"Linked servers, OPENQUERY","Foreign data wrappers, starting with postgres_fdw",6.12
+SQL Server Agent jobs,"pg_cron for single-step SQL, an external scheduler for workflows","10.2, 10.3"
+Database Mail and Agent alerts,Nothing bundled. An alerting stack and a mail or chat integration,"10.2, 13.9"
+SSIS packages,"A replacement ETL tool, plain SQL with COPY, or an orchestrator","10.5, 10.6"
+"SSRS, Power BI",Reports repointed at PostgreSQL after the driver change. Power BI queries PostgreSQL directly,10.9
+"SSAS cubes, columnstore indexes","No core counterpart. Rebuild the model elsewhere, or use materialized views, partitioning, and extensions","10.9, 10.10"
+CLR assemblies,"PL/pgSQL, another procedural language such as PL/Python, or application code",9.2
+"sp_execute_external_script, xp_cmdshell",PL/Python or an external service. Operating system calls move out of the database,9.2
+Service Broker,"LISTEN and NOTIFY for light signals, a queue table with SKIP LOCKED or an external broker for durable messages","9.3, 8.12"
+Distributed transactions (MSDTC),"Redesign around eventual consistency, or use PREPARE TRANSACTION with application orchestration",9.4
+Transactional replication,Logical replication,14.3
+"Log shipping, database mirroring",Streaming replication with WAL archiving,14.2
+Always On availability groups,"Streaming replication plus an automated failover tool, or the managed platform’s failover",14.5
+"Backup, differential backup, point-in-time restore","Base backups with WAL archiving, usually through pgBackRest, WAL-G, or Barman",14.6
+DBCC CHECKDB,"Data checksums, amcheck, pg_amcheck, and restore tests",13.11
+"Maintenance plans, UPDATE STATISTICS, index rebuilds","Autovacuum and autoanalyze, then ANALYZE, REINDEX, and REPACK only when measurement says so","13.11, 15.6"
+Query Store,pg_stat_statements,13.2
+"Extended Events, Profiler","The server log, auto_explain, and pg_stat_statements","13.5, 13.10"
+"DMVs, sys. catalog views",The pg_catalog tables and the pg_stat_* views,A.5
+Wait statistics,Wait events in pg_stat_activity,"13.4, A.10"
+Resource Governor,"Per-role settings, connection limits, and operating system cgroups",15.10
+tempdb,"Temporary tables, temp_buffers, and temporary tablespaces",15.3
+sp_configure,"postgresql.conf, ALTER SYSTEM, and ALTER ROLE ... SET",15.13
+"Change Tracking, CDC","Logical decoding, or Debezium on top of it","7.2, 16.2"
+Temporal (system-versioned) tables,Temporal constraints with WITHOUT OVERLAPS since PostgreSQL 18. History still needs triggers or an extension,3.15
+"Graph tables, MATCH",Ordinary node and edge tables with recursive queries. No built-in graph syntax,"3.6, 3.12"
+Computed columns,Generated columns,6.3
+IDENTITY,Identity columns backed by sequences,6.5
+Indexed views,"Materialized views, which are refreshed on demand, not maintained",6.7
+Partitioned tables,Declarative partitioning,"3.9, 6.8"
+Full-text search,"tsvector, tsquery, and GIN indexes",3.10
+"Table variables, table-valued parameters","Temporary tables, arrays, or JSON","8.10, 8.11"
+"MERGE, OUTPUT","MERGE, INSERT ... ON CONFLICT, and RETURNING",8.6
+Cursors,"Set-based SQL, or a PL/pgSQL FOR loop",8.9
+"DDL triggers, logon triggers",Event triggers,8.7
+sp_getapplock,Advisory locks,"8.12, A.9"
+Query hints,No hints in core. Restructure the query or set per-role parameters,"8.3, 15.5"
+"FILESTREAM, FileTable",Object storage with a reference column,6.9
+In-Memory OLTP,"No counterpart. Large shared_buffers, prepared statements, pooling, and UNLOGGED tables for staging",6.13
+"Logins, users, role membership",Roles,12.2
+Windows authentication,"GSSAPI or Kerberos, LDAP, or OAuth","12.3, 12.5"
+Row-level security,CREATE POLICY. The syntax is different,12.6
+Always Encrypted,"Application-level encryption, pgcrypto, or tokenization",12.7
+Transparent Data Encryption,"Volume or storage encryption, plus TLS in transit",12.9
+SQL Server Audit,pgAudit,12.8
+Dynamic Data Masking,Masking views or a masking extension,12.11

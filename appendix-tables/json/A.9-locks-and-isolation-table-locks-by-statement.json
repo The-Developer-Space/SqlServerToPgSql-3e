@@ -1,0 +1,32 @@
+[
+ {
+  "statement": "SELECT",
+  "table_lock_taken": "ACCESS SHARE",
+  "blocks_a_plain_select": "No"
+ },
+ {
+  "statement": "SELECT ... FOR UPDATE, FOR SHARE, and the other FOR options",
+  "table_lock_taken": "ROW SHARE",
+  "blocks_a_plain_select": "No"
+ },
+ {
+  "statement": "INSERT, UPDATE, DELETE, MERGE",
+  "table_lock_taken": "ROW EXCLUSIVE",
+  "blocks_a_plain_select": "No"
+ },
+ {
+  "statement": "VACUUM, ANALYZE, CREATE INDEX CONCURRENTLY, REINDEX CONCURRENTLY",
+  "table_lock_taken": "SHARE UPDATE EXCLUSIVE",
+  "blocks_a_plain_select": "No"
+ },
+ {
+  "statement": "CREATE INDEX",
+  "table_lock_taken": "SHARE",
+  "blocks_a_plain_select": "No, but it blocks writers"
+ },
+ {
+  "statement": "Most ALTER TABLE forms, DROP TABLE, TRUNCATE, VACUUM FULL, REINDEX, and LOCK TABLE with no mode",
+  "table_lock_taken": "ACCESS EXCLUSIVE",
+  "blocks_a_plain_select": "Yes"
+ }
+]

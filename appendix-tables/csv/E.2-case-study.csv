@@ -1,0 +1,13 @@
+﻿Sec.,Database,What the example shows
+4.8,All three,"OrdersDB scores low: Wave 1, lift-and-shift. ReportingDB scores medium because of its SSIS package and direct SSRS and Power BI connections: Wave 2, partial re-architecture. BillingDB scores high, with a CLR assembly, a Service Broker queue, and Always Encrypted columns: provisionally Wave 3, subject to the payment connector question"
+5.8,All three,"OrdersDB and ReportingDB land on managed DBaaS from the provider already in use, sized differently. BillingDB’s compliance question constrains it toward self-managed or a dedicated deployment"
+"C.3, C.4",All three,OrdersDB and ReportingDB share one instance as separate databases. BillingDB gets its own dedicated instance
+6.10,OrdersDB,"The order header table converts end to end: identity, computed column, default, cascading foreign key, and index"
+7.10,OrdersDB,"A full dump and reload on every test pass: bcp export, COPY load, a deferrable foreign key, then row counts, a checksum, a spot check near midnight, and the orphaned key check"
+8.16,BillingDB,"The CLR tax function becomes PL/pgSQL, because it must stay inside the order transaction. The Service Broker payment queue moves to pgmq, because the messages represent money movement. Both get pgTAP tests"
+10.7,ReportingDB,"The SSIS package becomes a postgres_fdw extraction step plus dbt models, scheduled with pg_cron"
+12.10,BillingDB,"The Always Encrypted columns turn out to hold tokens already, so they need column-level access control and encryption in transit and at rest"
+14.9,ReportingDB,"A primary, a hot standby, and a dedicated read replica for Power BI. The replicas also cover OrdersDB, because the two share an instance"
+15.9,Order history query,A slow query after cutover is traced with pg_stat_statements and EXPLAIN to a skipped ANALYZE after the load
+16.8,OrdersDB,"CDC synchronization, a one-week soak-in with read-only validation, and a runbook rehearsed twice. The second rehearsal caught a job still pointing at the SQL Server connection string"
+17.9,All three,OrdersDB closes uneventfully. ReportingDB shows a currency conversion rounding error that a stakeholder notices. BillingDB drills its rollback twice and delays decommissioning two months to cover a full quarterly billing cycle

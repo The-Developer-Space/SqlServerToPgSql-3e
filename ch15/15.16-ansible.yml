@@ -1,0 +1,48 @@
+# Migrate Your SQL Server Workloads to PostgreSQL, Third Edition
+# Listing 15.16  |  Section 15.13 Server configuration for SQL Server DBAs
+# Licence: MIT (see LICENSE).
+
+- hosts: databases
+  become: true
+  handlers:
+    - name: reload postgresql
+      ansible.builtin.systemd:
+        name: postgresql
+        state: reloaded
+  tasks:
+    # the settings directory varies by distribution
+    - name: Settings file from the repository
+      ansible.builtin.template:
+        src: 50-migration.conf.j2
+        dest: /etc/postgresql/conf.d/50-migration.conf
+        owner: postgres
+        mode: "0644"
+      notify: reload postgresql
+
+    - name: Application database
+      community.postgresql.postgresql_db:
+        name: ordersdb
+        owner: app_owner
+        encoding: UTF8
+        template: template0
+
+    - name: Application login role
+      community.postgresql.postgresql_user:
+        name: app_user
+        password: "{{ app_user_password }}"
+        role_attr_flags: LOGIN,NOSUPERUSER
+        conn_limit: 40
+
+    - name: Read-only access for reporting
+      community.postgresql.postgresql_privs:
+        login_db: ordersdb
+        roles: report_ro
+        type: table
+        objs: ALL_IN_SCHEMA
+        schema: public
+        privs: SELECT
+
+    - name: Statement statistics
+      community.postgresql.postgresql_ext:
+        name: pg_stat_statements
+        login_db: ordersdb

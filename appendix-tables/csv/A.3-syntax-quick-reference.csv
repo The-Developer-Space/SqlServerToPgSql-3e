@@ -1,0 +1,64 @@
+﻿Group,Feature,SQL Server,PostgreSQL,Sec.
+Query structure and pagination,First N rows,TOP n (after SELECT),LIMIT n (at the end of the query),8.3
+Query structure and pagination,Skip/take pagination,OFFSET n ROWS FETCH NEXT m ROWS ONLY,"LIMIT m OFFSET n, or the same OFFSET ... FETCH syntax",8.3
+Query structure and pagination,Include ties at the cutoff,TOP n WITH TIES (requires ORDER BY),"FETCH FIRST n ROWS WITH TIES (PostgreSQL 13+, requires ORDER BY)",8.3
+Query structure and pagination,Statement terminator,; optional except before certain statements,; required between statements,8.3
+Query structure and pagination,NULL sort position,"Nulls first ascending, last descending; no control clause","Nulls last ascending, first descending; NULLS FIRST / NULLS LAST overrides",8.3
+Query structure and pagination,Row-limiting on UPDATE/DELETE,TOP (n) in the statement,No direct equivalent; WHERE id IN (SELECT id ... LIMIT n),8.3
+"Identifiers, quoting, and literals",Quoted identifiers,[bracketed],"""double quoted""","3.5, 8.3"
+"Identifiers, quoting, and literals",String literals,Single quotes; double quotes depend on QUOTED_IDENTIFIER,Single quotes only; double quotes always mean an identifier,8.3
+"Identifiers, quoting, and literals",Escaping a quote inside a string,'' (doubled),"'' (doubled), or dollar quoting ($$...$$)",8.3
+"Identifiers, quoting, and literals",Default object schema,dbo,public,8.3
+"Identifiers, quoting, and literals",Pattern matching operator,"LIKE only, wildcards % and _","LIKE / ILIKE, SIMILAR TO, or POSIX regex with ~",8.3
+"Identifiers, quoting, and literals",Cross-database query,DB.dbo.Table,postgres_fdw or dblink,3.1
+Temporary objects and variables,Session-scoped temp table,#temp,CREATE TEMP TABLE; ON COMMIT DROP limits it to a transaction,8.10
+Temporary objects and variables,Cross-session temp table,##temp (global temp table),"No equivalent; an UNLOGGED table with manual cleanup, or a real table",8.10
+Temporary objects and variables,Table variable,@table TABLE (...),"No table variable; use a temp table, a CTE, or an array",8.10
+Temporary objects and variables,Scalar variables outside a function,DECLARE @x INT = 1; in a script or batch,"None outside PL/pgSQL; use a DO block, or psql \set",8.4
+Temporary objects and variables,Table-valued function,Inline or multi-statement TVF,"RETURNS TABLE (...) or RETURNS SETOF, called in FROM",8.5
+Temporary objects and variables,Table-valued parameter,@param MyTableType READONLY,"No equivalent; an array, a jsonb parameter, or a temp table",8.11
+Temporary objects and variables,Synonym,CREATE SYNONYM,"No synonym object; use a view, or adjust search_path",8.3
+"Joins, pivoting, and set-oriented DML",Correlated derived table,CROSS APPLY / OUTER APPLY,"LATERAL join: CROSS JOIN LATERAL, or LEFT JOIN LATERAL ... ON true",8.3
+"Joins, pivoting, and set-oriented DML",Pivot rows to columns,PIVOT operator,"No operator; conditional aggregation, or crosstab() (tablefunc)",8.3
+"Joins, pivoting, and set-oriented DML",Unpivot columns to rows,UNPIVOT operator,"UNNEST combined with VALUES, or a manual UNION ALL",8.3
+"Joins, pivoting, and set-oriented DML",UPDATE with a join,UPDATE t SET x = s.y FROM t JOIN s ON ...,UPDATE t SET x = s.y FROM s WHERE ...; the join condition moves to WHERE,8.3
+"Joins, pivoting, and set-oriented DML",DELETE with a join,DELETE t FROM t JOIN s ON t.id = s.id WHERE ...,DELETE FROM t USING s WHERE t.id = s.id AND ...,8.3
+"Joins, pivoting, and set-oriented DML",Upsert,MERGE,"MERGE (PostgreSQL 15+), or INSERT ... ON CONFLICT DO UPDATE (preferred for simple upserts)",8.6
+"Joins, pivoting, and set-oriented DML",Row-level change output,"OUTPUT inserted.*, deleted.*","RETURNING, or RETURNING OLD.* / NEW.* (PostgreSQL 18+)",8.6
+"Joins, pivoting, and set-oriented DML",Explicit identity value on insert,SET IDENTITY_INSERT t ON,OVERRIDING SYSTEM VALUE (only for GENERATED ALWAYS columns),6.5
+"Joins, pivoting, and set-oriented DML",Boolean values in WHERE,"WHERE status = 1 (BIT is compared, not evaluated)",WHERE status / WHERE NOT status,8.3
+"Joins, pivoting, and set-oriented DML",Recursive CTE,WITH cte AS (...),WITH RECURSIVE cte AS (...) (keyword required),3.12
+"Joins, pivoting, and set-oriented DML",Insert or return the existing row,"IF NOT EXISTS ... INSERT, then SELECT",INSERT ... ON CONFLICT DO SELECT ... RETURNING (PostgreSQL 19+),8.6
+"Procedural control flow, batches, and dynamic SQL",Script batch separator,GO (client-side; variables don’t survive it),Not applicable; there is no batch concept,8.14
+"Procedural control flow, batches, and dynamic SQL",Looping,WHILE ... BREAK / CONTINUE,"LOOP / EXIT / CONTINUE, in PL/pgSQL only",8.4
+"Procedural control flow, batches, and dynamic SQL",Structured error handling,BEGIN TRY ... BEGIN CATCH ... END CATCH,"BEGIN ... EXCEPTION WHEN ... THEN ... END, in PL/pgSQL only",8.8
+"Procedural control flow, batches, and dynamic SQL",Dynamic SQL,"EXEC(@sql), or sp_executesql","EXECUTE format(...) USING ..., in PL/pgSQL",8.8
+"Procedural control flow, batches, and dynamic SQL",Raise a custom error/message,RAISERROR / THROW,"RAISE EXCEPTION, RAISE WARNING, RAISE NOTICE, inside PL/pgSQL",8.8
+"Procedural control flow, batches, and dynamic SQL",Get the caught error’s message,ERROR_MESSAGE(),"SQLERRM, referenced inside the EXCEPTION WHEN ... THEN block",8.8
+"Procedural control flow, batches, and dynamic SQL",Get the caught error’s code,ERROR_NUMBER(),"SQLSTATE, a five-character code, not a number",8.8
+"Procedural control flow, batches, and dynamic SQL",Get the line number where the error occurred,ERROR_LINE(),No equivalent,8.8
+"Procedural control flow, batches, and dynamic SQL",Get the error’s severity,ERROR_SEVERITY(),No equivalent after the fact; the level is chosen at RAISE,8.8
+Transactions,Start / commit / roll back,BEGIN TRAN / COMMIT / ROLLBACK,BEGIN / COMMIT / ROLLBACK,8.12
+Transactions,Savepoints,SAVE TRAN name / ROLLBACK TRAN name,SAVEPOINT name / ROLLBACK TO SAVEPOINT name,8.12
+Transactions,Isolation level,"SET TRANSACTION ISOLATION LEVEL ..., plus NOLOCK hints",Same statement; READ UNCOMMITTED behaves as READ COMMITTED,3.2
+Transactions,DDL inside a transaction,Limited; many operations aren’t fully transactional,Fully transactional; most DDL can be rolled back,8.12
+Statements and object management,Create or replace a routine,CREATE OR ALTER PROCEDURE (SQL Server 2016 SP1+),CREATE OR REPLACE; the name and argument types can’t change,3.15
+Statements and object management,Drop only if present,DROP TABLE IF EXISTS (SQL Server 2016+),"DROP TABLE IF EXISTS, same syntax; a notice is issued if absent",3.15
+Statements and object management,Create a table from a query,SELECT ... INTO #t FROM ...,"CREATE TABLE t AS SELECT ..., preferred over SELECT INTO",8.10
+Statements and object management,Empty a table,TRUNCATE TABLE; resets the identity counter,TRUNCATE; add RESTART IDENTITY to reset sequences,8.3
+Statements and object management,Rename a table or column,"sp_rename 'old', 'new' ('COLUMN' for columns)","ALTER TABLE ... RENAME TO, or RENAME COLUMN ... TO",8.3
+Statements and object management,Sequence value,NEXT VALUE FOR seq,nextval('seq'); also currval and setval,6.5
+Statements and object management,Reseed an identity value,"DBCC CHECKIDENT (t, RESEED, n); next is n + increment (n if truncated)","RESTART WITH n: next is n; setval('seq', n): n + increment",6.5
+Statements and object management,Computed column,"AS (expr), optionally PERSISTED","GENERATED ALWAYS AS (expr) STORED, or VIRTUAL (PostgreSQL 18+)",6.3
+Statements and object management,Bulk load a file,"BULK INSERT, bcp","COPY, or psql \copy",7.3
+Statements and object management,Linked server query,"[Srv].[Db].[Schema].[Table], OPENQUERY","postgres_fdw, or dblink for occasional calls",6.12
+Statements and object management,Switch database,USE dbname;,No statement; reconnect with psql \c dbname,8.3
+Statements and object management,Print a message,PRINT 'text',RAISE NOTICE 'text' in PL/pgSQL; \echo in psql,8.8
+Statements and object management,Output parameter,@p INT OUTPUT,OUT or INOUT parameter; CALL returns one row,8.5
+Statements and object management,Run a procedure,"EXEC proc @a, @b","CALL proc(a, b)",8.5
+Statements and object management,Assign a variable,"SET @v = expr, or SELECT @v = expr","v := expr, or SELECT expr INTO v",8.4
+Statements and object management,Conditional block,IF ... ELSE IF ...,IF ... ELSIF ... END IF,8.4
+Statements and object management,Pause execution,WAITFOR DELAY '00:00:05',pg_sleep(5),8.14
+Statements and object management,Row-count messages,SET NOCOUNT ON,Not needed; delete it,8.14
+Query hints and optimizer control,Table hints,"WITH (NOLOCK), WITH (INDEX(...)), WITH (FORCESEEK)",No hint syntax; fix statistics or indexes. NOLOCK is rarely needed under MVCC,"3.2, 8.3"
+Query hints and optimizer control,Join and query hints,"OPTION (HASH JOIN), OPTION (MAXDOP n), OPTION (RECOMPILE)","No hint syntax; pg_hint_plan, or pg_plan_advice (PostgreSQL 19)","8.3, 15.5"

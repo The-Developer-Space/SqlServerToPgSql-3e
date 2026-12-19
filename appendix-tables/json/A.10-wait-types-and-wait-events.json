@@ -1,0 +1,77 @@
+[
+ {
+  "sql_server_wait_type": "PAGEIOLATCH_SH, PAGEIOLATCH_EX: reading a data page from disk",
+  "postgresql_wait_event": "IO:DataFileRead, and IPC:BufferIO when another backend is already reading the page",
+  "what_to_check": "Disk reads. Check the cache hit rate and shared_buffers (15.3)"
+ },
+ {
+  "sql_server_wait_type": "PAGELATCH_EX, PAGELATCH_SH: contention on an in-memory page",
+  "postgresql_wait_event": "LWLock:BufferContent before PostgreSQL 19. In 19, type Buffer: BufferShared, BufferShareExclusive, BufferExclusive",
+  "what_to_check": "Hot pages. Renamed in 19 (Appendix D.3)"
+ },
+ {
+  "sql_server_wait_type": "WRITELOG: commit waiting for the log flush",
+  "postgresql_wait_event": "IO:WALSync, IO:WALWrite, LWLock:WALWrite",
+  "what_to_check": "Commit latency. Storage speed, or synchronous_commit"
+ },
+ {
+  "sql_server_wait_type": "LCK_M_S, LCK_M_U, LCK_M_X: waiting for a lock",
+  "postgresql_wait_event": "Lock:transactionid, Lock:tuple, Lock:relation",
+  "what_to_check": "Blocking. Find the blocker with pg_blocking_pids (13.3)"
+ },
+ {
+  "sql_server_wait_type": "ASYNC_NETWORK_IO: the client is not consuming results",
+  "postgresql_wait_event": "Client:ClientWrite",
+  "what_to_check": "A slow client or a large result set"
+ },
+ {
+  "sql_server_wait_type": "No SQL Server counterpart: the session is idle",
+  "postgresql_wait_event": "Client:ClientRead",
+  "what_to_check": "Waiting for the next command. Normal for an idle session"
+ },
+ {
+  "sql_server_wait_type": "CXPACKET, CXCONSUMER: parallel query coordination",
+  "postgresql_wait_event": "IPC:ExecuteGather, IPC:ParallelFinish",
+  "what_to_check": "Parallel waits are normal. Check them only when a parallel query is slow"
+ },
+ {
+  "sql_server_wait_type": "SOS_SCHEDULER_YIELD: CPU pressure",
+  "postgresql_wait_event": "No wait event. A backend running on the CPU shows an empty wait_event",
+  "what_to_check": "High CPU with many active backends and no waits"
+ },
+ {
+  "sql_server_wait_type": "RESOURCE_SEMAPHORE: waiting for a query memory grant",
+  "postgresql_wait_event": "No equivalent. Spills to disk show as IO:BufFileRead and IO:BufFileWrite",
+  "what_to_check": "work_mem is per operation, not a grant (15.3)"
+ },
+ {
+  "sql_server_wait_type": "IO_COMPLETION: non-data-page I/O",
+  "postgresql_wait_event": "IO:BufFileRead, IO:BufFileWrite",
+  "what_to_check": "Temporary files for sorts and hashes"
+ },
+ {
+  "sql_server_wait_type": "THREADPOOL: no worker thread available",
+  "postgresql_wait_event": "No wait event. New connections fail with 53300",
+  "what_to_check": "Pooling (15.2)"
+ },
+ {
+  "sql_server_wait_type": "HADR_SYNC_COMMIT: synchronous replica hardening the log",
+  "postgresql_wait_event": "IPC:SyncRep",
+  "what_to_check": "A slow or distant synchronous standby (14.2)"
+ },
+ {
+  "sql_server_wait_type": "LATCH_EX: internal latch contention",
+  "postgresql_wait_event": "LWLock:LockManager, LWLock:ProcArray, and other LWLock events",
+  "what_to_check": "Look up the specific event rather than guessing"
+ },
+ {
+  "sql_server_wait_type": "WAITFOR",
+  "postgresql_wait_event": "Timeout:PgSleep",
+  "what_to_check": "A pg_sleep call"
+ },
+ {
+  "sql_server_wait_type": "No SQL Server counterpart",
+  "postgresql_wait_event": "Timeout:VacuumDelay, Lock:extend, Lock:advisory",
+  "what_to_check": "Vacuum throttling, relation growth, and application advisory locks"
+ }
+]

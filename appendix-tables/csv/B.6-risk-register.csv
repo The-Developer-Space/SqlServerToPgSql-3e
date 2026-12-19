@@ -1,0 +1,21 @@
+﻿Risk,Rating,Mitigation and owner,Sec.
+"Silent data differences after the load, such as trailing spaces, rounding, and collation",☐ H   ☐ M   ☐ L,Validation passes in Sections 7.6 to 7.8. Owner:,7.6
+Object names break because of case folding or the 63-byte limit,☐ H   ☐ M   ☐ L,Name check and a test that reads each name. Owner:,3.5
+"A SQL Server feature with no replacement is found late: CLR, Service Broker, linked servers",☐ H   ☐ M   ☐ L,Complete the inventory and score it. Owner:,4.2
+Converted procedures pass the happy path and fail on edge cases,☐ H   ☐ M   ☐ L,Test with real inputs and error cases. Owner:,8.15
+A hint or lock pattern is converted literally and behaves differently,☐ H   ☐ M   ☐ L,Review hints against Appendix A.9. Owner:,3.2
+Permissions are wider or narrower than intended,☐ H   ☐ M   ☐ L,Test as the application role. Owner:,12.2
+The application runs out of connections without a pooler,☐ H   ☐ M   ☐ L,Size and test the pooler. Owner:,15.2
+Performance regresses after cutover,☐ H   ☐ M   ☐ L,"Baseline first, compare with pg_stat_statements. Owner:",17.3
+"The cutover was not rehearsed, or the runbook has gaps",☐ H   ☐ M   ☐ L,Rehearse start to finish. Owner:,16.4
+Synchronization lags or fails during the cutover window,☐ H   ☐ M   ☐ L,Gate the cutover on a lag threshold. Owner:,16.2
+Backups exist but cannot be restored,☐ H   ☐ M   ☐ L,Scheduled restore tests. Owner:,14.7
+"Rollback is not available, or has never been tried",☐ H   ☐ M   ☐ L,Write it down and drill it. Owner:,17.5
+An extension or version is not offered by the chosen platform,☐ H   ☐ M   ☐ L,Check against a real instance. Owner:,5.4
+A low-frequency job or macro that reads the database is missed,☐ H   ☐ M   ☐ L,Telemetry across a full business cycle. Owner:,4.2
+The team lacks PostgreSQL operations skills on go-live day,☐ H   ☐ M   ☐ L,Training and shadow on-call (B.9). Owner:,1.3
+Support or licensing ends before the migration finishes,☐ H   ☐ M   ☐ L,Fix the date and plan to it. Owner:,1.1
+,☐ H   ☐ M   ☐ L,,
+,☐ H   ☐ M   ☐ L,,
+,☐ H   ☐ M   ☐ L,,
+,☐ H   ☐ M   ☐ L,,

@@ -1,0 +1,25 @@
+﻿Group,Field,Entry,Sec.
+Identification,"Database name, as in the B.1 record",,5.9
+Identification,Complexity score and wave from B.1,,5.9
+Identification,"Decided by, and date",,5.9
+Decision framework answers,1. Does a compliance or data-residency requirement rule out a shared cloud service?,☐ Yes   ☐ No,5.7
+Decision framework answers,Confirmed with the compliance function: name and date,,5.7
+Decision framework answers,"2. Is the activity pattern spiky, intermittent, or per tenant or environment?",☐ Yes   ☐ No,5.7
+Decision framework answers,3. Does the team already operate Kubernetes for application workloads?,☐ Yes   ☐ No,5.7
+Decision framework answers,4. Is the availability requirement tighter than a standard managed failover supports?,☐ Yes   ☐ No,5.7
+Decision framework answers,"5. Does the organization already have a billing, IAM, and support relationship with one cloud provider?","☐ Yes, with:   ☐ No",5.7
+Decision framework answers,"6. Is there no compelling reason toward self-managed, serverless, or Kubernetes?",☐ Yes   ☐ No   (managed DBaaS is the default),5.7
+Decision,Deployment model,☐ Self-managed   ☐ Managed DBaaS   ☐ Serverless   ☐ Kubernetes-native,5.2
+Decision,Provider and service,,5.9
+Decision,PostgreSQL version,,5.9
+Decision,"Reasoning, tied to the framework question that drove the choice",,5.7
+Decision,"Alternatives considered, and why they were set aside",,5.7
+Extensions and platform checks,Extensions the workload needs (from the B.1 inventory),,5.4
+Extensions and platform checks,Extensions confirmed available by a query against a real instance: date,,5.4
+Extensions and platform checks,Serverless or Kubernetes only: pricing and extension support checked against the provider’s documentation,,5.5
+Extensions and platform checks,"Self-managed only: memory overcommit, huge pages, and file system settings reviewed and captured in build automation",☐ Done   ☐ Not self-managed,5.3
+Consolidation topology (Appendix C),Topology,☐ Separate instance   ☐ Separate database in a shared instance   ☐ Schema in a shared database,C.2
+Consolidation topology (Appendix C),Shared with (instance or database name),,C.5
+Consolidation topology (Appendix C),Reason for the topology,,C.4
+Handoff,Where this record is kept,,5.9
+Handoff,"Reviewed by, and date",,5.9

@@ -1,0 +1,21 @@
+﻿When,Task,How,Sec.
+Every day,Confirm the last backup and WAL archiving succeeded,The backup tool’s report and pg_stat_archiver,"13.7, 14.6"
+Every day,Check replication lag and inactive slots,"pg_stat_replication, pg_replication_slots","13.7, 14.2"
+Every day,"Scan the log for errors, deadlocks, and slow statements",The server log and log_min_duration_statement,13.5
+Every day,Look for long-running and idle-in-transaction sessions,pg_stat_activity,13.3
+Every day,Check free disk space and WAL volume,Monitoring alerts,13.9
+Every week,Review the top statements by total time,"pg_stat_statements, compared with last week",13.2
+Every week,Check dead rows and bloat on the largest tables,"pg_stat_user_tables, pgstattuple",13.6
+Every week,Check that autovacuum keeps up,"pg_stat_user_tables, the vacuum log lines",15.6
+Every week,Watch transaction ID age against the wraparound alert,age(datfrozenxid) in pg_database,13.9
+Every week,Review unused and duplicate indexes,pg_stat_user_indexes,15.5
+Every month,Restore the latest backup to a scratch server and check it,"The backup tool, then amcheck","13.11, 14.7"
+Every month,Apply the current minor release,The platform’s update process,2.4
+Every month,Review growth and the connection high-water mark,Monitoring history,15.7
+Every month,"Review roles, privileges, and credential age","pg_roles, the secrets store","12.2, 12.9"
+Every month,Compare live settings with the settings in source control,pg_settings where source is not default,15.13
+Every quarter and every year,Rehearse a failover (quarterly),A planned switchover in a test environment,14.7
+Every quarter and every year,Review cost against usage (quarterly),Billing data and utilization,"15.7, 15.8"
+Every quarter and every year,Check the support end date of your major version (yearly),"The release schedule, then plan the upgrade","2.4, D.1"
+Every quarter and every year,Rehearse disaster recovery in the second region (yearly),A full restore and application test,14.8
+Every quarter and every year,Review audit and compliance evidence (yearly),pgAudit output and access reviews,"12.8, 12.12"

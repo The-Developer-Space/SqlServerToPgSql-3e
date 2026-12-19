@@ -1,0 +1,338 @@
+[
+ {
+  "group": "Connect and orient",
+  "command": "\\c dbname",
+  "purpose": "Connect to another database; the old connection is closed",
+  "sec": "2.8"
+ },
+ {
+  "group": "Connect and orient",
+  "command": "\\conninfo",
+  "purpose": "Show the current connection, including SSL details",
+  "sec": "2.8"
+ },
+ {
+  "group": "Connect and orient",
+  "command": "\\l, \\l+",
+  "purpose": "List databases; + adds sizes",
+  "sec": "2.8"
+ },
+ {
+  "group": "Connect and orient",
+  "command": "\\dn",
+  "purpose": "List schemas",
+  "sec": "2.8"
+ },
+ {
+  "group": "Connect and orient",
+  "command": "\\dx",
+  "purpose": "List installed extensions",
+  "sec": "2.9"
+ },
+ {
+  "group": "Connect and orient",
+  "command": "\\dconfig",
+  "purpose": "List server settings; with no pattern, only those that differ from the default",
+  "sec": "2.8"
+ },
+ {
+  "group": "Connect and orient",
+  "command": "\\du, \\dg",
+  "purpose": "List roles (the two commands are equivalent)",
+  "sec": "2.8"
+ },
+ {
+  "group": "Describe objects",
+  "command": "\\dt, \\dt+",
+  "purpose": "List tables; + adds on-disk size",
+  "sec": "2.8"
+ },
+ {
+  "group": "Describe objects",
+  "command": "\\dv, \\dm, \\di, \\ds",
+  "purpose": "List views, materialized views, indexes, or sequences",
+  "sec": "2.8"
+ },
+ {
+  "group": "Describe objects",
+  "command": "\\d name",
+  "purpose": "Describe a table or view: columns, indexes, constraints",
+  "sec": "2.8"
+ },
+ {
+  "group": "Describe objects",
+  "command": "\\d+ name",
+  "purpose": "The same, plus column comments, view definition, and access method",
+  "sec": "2.8"
+ },
+ {
+  "group": "Describe objects",
+  "command": "\\dp",
+  "purpose": "List access privileges on tables, views, and sequences",
+  "sec": "12.2"
+ },
+ {
+  "group": "Describe objects",
+  "command": "\\df",
+  "purpose": "List functions and procedures",
+  "sec": "2.8"
+ },
+ {
+  "group": "Describe objects",
+  "command": "\\sf name, \\sv name",
+  "purpose": "Show the source of a function or a view",
+  "sec": "2.8"
+ },
+ {
+  "group": "Describe objects",
+  "command": "\\dT, \\dD",
+  "purpose": "List data types, or domains",
+  "sec": "3.11"
+ },
+ {
+  "group": "Run and script",
+  "command": "\\i file",
+  "purpose": "Run the commands in a file",
+  "sec": "2.8"
+ },
+ {
+  "group": "Run and script",
+  "command": "\\ir file",
+  "purpose": "Like \\i, but a relative path starts from the script’s own directory",
+  "sec": "2.8"
+ },
+ {
+  "group": "Run and script",
+  "command": "\\o file",
+  "purpose": "Send query output to a file or pipe; \\o alone restores the screen",
+  "sec": "2.8"
+ },
+ {
+  "group": "Run and script",
+  "command": "\\e",
+  "purpose": "Edit the query buffer or a file in your editor",
+  "sec": "2.8"
+ },
+ {
+  "group": "Run and script",
+  "command": "\\g, \\gx",
+  "purpose": "Run the buffer; \\g file sends the result to a file, and \\gx forces expanded output",
+  "sec": "2.8"
+ },
+ {
+  "group": "Run and script",
+  "command": "\\gset prefix",
+  "purpose": "Store a one-row result in psql variables",
+  "sec": "2.8"
+ },
+ {
+  "group": "Run and script",
+  "command": "\\gexec",
+  "purpose": "Run each value of the result as a SQL statement",
+  "sec": "2.8"
+ },
+ {
+  "group": "Run and script",
+  "command": "\\copy",
+  "purpose": "Client-side COPY to or from a file on your machine",
+  "sec": "7.3"
+ },
+ {
+  "group": "Run and script",
+  "command": "\\set name value",
+  "purpose": "Set a psql variable (not the SQL SET); \\unset name removes it",
+  "sec": "8.3"
+ },
+ {
+  "group": "Run and script",
+  "command": "\\echo text",
+  "purpose": "Print text; \\qecho writes it to the \\o output instead",
+  "sec": "8.3"
+ },
+ {
+  "group": "Run and script",
+  "command": "\\if, \\elif, \\else, \\endif",
+  "purpose": "Conditional blocks in a script",
+  "sec": "2.8"
+ },
+ {
+  "group": "Run and script",
+  "command": "\\watch",
+  "purpose": "Run the buffer again every 2 seconds, or at the interval you give",
+  "sec": "2.8"
+ },
+ {
+  "group": "Output and formatting",
+  "command": "\\timing",
+  "purpose": "Show the run time of each statement",
+  "sec": "15.4"
+ },
+ {
+  "group": "Output and formatting",
+  "command": "\\x, \\x auto",
+  "purpose": "Toggle expanded output; auto uses it when a multi-column result is wider than the screen",
+  "sec": "2.8"
+ },
+ {
+  "group": "Output and formatting",
+  "command": "\\pset",
+  "purpose": "Set output options such as the format and the pager",
+  "sec": "2.8"
+ },
+ {
+  "group": "Output and formatting",
+  "command": "\\t",
+  "purpose": "Show rows only, with no column headers",
+  "sec": "2.8"
+ },
+ {
+  "group": "Output and formatting",
+  "command": "\\encoding",
+  "purpose": "Show or set the client encoding",
+  "sec": "3.3"
+ },
+ {
+  "group": "Output and formatting",
+  "command": "\\password",
+  "purpose": "Change a role’s password without sending it in the clear to the log",
+  "sec": "12.9"
+ },
+ {
+  "group": "Help and exit",
+  "command": "\\h command",
+  "purpose": "Show SQL syntax help for a command",
+  "sec": "2.8"
+ },
+ {
+  "group": "Help and exit",
+  "command": "\\?",
+  "purpose": "List the psql commands",
+  "sec": "2.8"
+ },
+ {
+  "group": "Help and exit",
+  "command": "\\q",
+  "purpose": "Quit; inside a script run with \\i, it stops only that script",
+  "sec": "2.8"
+ },
+ {
+  "group": "Command-line options",
+  "command": "-h, -p, -U, -d",
+  "purpose": "Host, port, user, and database; -d can be a connection string",
+  "sec": "2.8"
+ },
+ {
+  "group": "Command-line options",
+  "command": "-f file",
+  "purpose": "Run a file; - reads standard input",
+  "sec": "2.8"
+ },
+ {
+  "group": "Command-line options",
+  "command": "-c \"command\"",
+  "purpose": "Run one command string; psql then exits instead of reading input",
+  "sec": "2.8"
+ },
+ {
+  "group": "Command-line options",
+  "command": "-1",
+  "purpose": "Run all -c and -f items in one transaction (needs -c or -f)",
+  "sec": "2.8"
+ },
+ {
+  "group": "Command-line options",
+  "command": "-v name=value",
+  "purpose": "Set a psql variable, like \\set",
+  "sec": "2.8"
+ },
+ {
+  "group": "Command-line options",
+  "command": "-X",
+  "purpose": "Skip the startup files (~/.psqlrc and the system-wide psqlrc)",
+  "sec": "2.8"
+ },
+ {
+  "group": "Command-line options",
+  "command": "-A, -t, -q",
+  "purpose": "Unaligned output, rows only, and quiet mode",
+  "sec": "2.8"
+ },
+ {
+  "group": "Command-line options",
+  "command": "-o file",
+  "purpose": "Send output to a file",
+  "sec": "2.8"
+ },
+ {
+  "group": "Command-line options",
+  "command": "-l",
+  "purpose": "List databases and exit",
+  "sec": "2.8"
+ },
+ {
+  "group": "Command-line options",
+  "command": "-w, -W",
+  "purpose": "Never prompt for a password, or always prompt",
+  "sec": "2.8"
+ },
+ {
+  "group": "Command-line options",
+  "command": "-E",
+  "purpose": "Echo the queries behind backslash commands such as \\d",
+  "sec": "2.8"
+ },
+ {
+  "group": "Variables and exit status",
+  "command": "ON_ERROR_STOP",
+  "purpose": "Stop at the first error; psql then exits with status 3",
+  "sec": "2.8"
+ },
+ {
+  "group": "Variables and exit status",
+  "command": "ON_ERROR_ROLLBACK",
+  "purpose": "Keep the transaction alive after a failed statement, using an implicit savepoint; interactive limits this to interactive sessions",
+  "sec": "8.12"
+ },
+ {
+  "group": "Variables and exit status",
+  "command": "Exit status",
+  "purpose": "0 success, 1 psql error, 2 connection lost in a script, 3 script error with ON_ERROR_STOP",
+  "sec": "2.8"
+ },
+ {
+  "group": "Connection settings",
+  "command": "Connection string",
+  "purpose": "postgresql://user@host:5432/db?sslmode=require, or host=... dbname=... pairs",
+  "sec": "2.8"
+ },
+ {
+  "group": "Connection settings",
+  "command": "~/.pgpass",
+  "purpose": "One host:port:database:user:password per line; ignored unless the mode is 0600",
+  "sec": "2.8"
+ },
+ {
+  "group": "Connection settings",
+  "command": "PGHOST, PGPORT, PGDATABASE, PGUSER",
+  "purpose": "Environment variables that set the matching connection parameters",
+  "sec": "2.8"
+ },
+ {
+  "group": "Connection settings",
+  "command": "PGPASSWORD",
+  "purpose": "Sets the password, but the documentation advises against it",
+  "sec": "12.9"
+ },
+ {
+  "group": "Connection settings",
+  "command": "PGSSLMODE",
+  "purpose": "Sets sslmode; the default is prefer",
+  "sec": "12.9"
+ },
+ {
+  "group": "Connection settings",
+  "command": "PGSERVICE",
+  "purpose": "Selects a named service from ~/.pg_service.conf",
+  "sec": "2.8"
+ }
+]

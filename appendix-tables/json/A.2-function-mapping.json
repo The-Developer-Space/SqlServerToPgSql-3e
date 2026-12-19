@@ -1,0 +1,583 @@
+[
+ {
+  "group": "String functions",
+  "purpose": "String length (characters)",
+  "sql_server": "LEN",
+  "postgresql": "LENGTH / CHAR_LENGTH, not OCTET_LENGTH",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "String length (bytes)",
+  "sql_server": "(no direct equivalent)",
+  "postgresql": "OCTET_LENGTH",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Substring",
+  "sql_server": "SUBSTRING",
+  "postgresql": "SUBSTRING",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Left/right N characters",
+  "sql_server": "LEFT / RIGHT",
+  "postgresql": "LEFT / RIGHT",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Concatenation",
+  "sql_server": "+ or CONCAT",
+  "postgresql": "|| or CONCAT",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Concatenate with separator",
+  "sql_server": "CONCAT_WS",
+  "postgresql": "CONCAT_WS",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Uppercase / lowercase",
+  "sql_server": "UPPER / LOWER",
+  "postgresql": "UPPER / LOWER",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Title case",
+  "sql_server": "(no built-in; procedural code)",
+  "postgresql": "INITCAP",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Trim both ends",
+  "sql_server": "TRIM (2017+)",
+  "postgresql": "TRIM / BTRIM",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Trim one side",
+  "sql_server": "LTRIM / RTRIM",
+  "postgresql": "LTRIM / RTRIM",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Left/right-pad a string",
+  "sql_server": "(no built-in; REPLICATE plus concatenation)",
+  "postgresql": "LPAD / RPAD",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Find substring position",
+  "sql_server": "CHARINDEX",
+  "postgresql": "POSITION, or STRPOS",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Wildcard pattern position",
+  "sql_server": "PATINDEX",
+  "postgresql": "SUBSTRING with a POSIX pattern",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Replace all occurrences",
+  "sql_server": "REPLACE",
+  "postgresql": "REPLACE",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Replace at a position/length",
+  "sql_server": "STUFF",
+  "postgresql": "OVERLAY",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Repeat a string",
+  "sql_server": "REPLICATE",
+  "postgresql": "REPEAT",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Repeat a space",
+  "sql_server": "SPACE",
+  "postgresql": "REPEAT(' ', n)",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Reverse a string",
+  "sql_server": "REVERSE",
+  "postgresql": "REVERSE",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Split into rows/array",
+  "sql_server": "STRING_SPLIT (2016+)",
+  "postgresql": "STRING_TO_ARRAY, or REGEXP_SPLIT_TO_TABLE",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Aggregate rows into a string",
+  "sql_server": "STRING_AGG (2017+)",
+  "postgresql": "STRING_AGG",
+  "sec": "8.3"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Format a string with placeholders",
+  "sql_server": "FORMAT",
+  "postgresql": "FORMAT",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Character code of first character",
+  "sql_server": "ASCII",
+  "postgresql": "ASCII",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Character from code",
+  "sql_server": "CHAR",
+  "postgresql": "CHR",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Quote an identifier/literal safely",
+  "sql_server": "QUOTENAME",
+  "postgresql": "QUOTE_IDENT / QUOTE_LITERAL",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Regular expression match",
+  "sql_server": "(no native support; LIKE/PATINDEX only, or CLR)",
+  "postgresql": "~, ~* operators; REGEXP_MATCH, REGEXP_MATCHES",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "Regular expression replace",
+  "sql_server": "(CLR only)",
+  "postgresql": "REGEXP_REPLACE",
+  "sec": "8.2"
+ },
+ {
+  "group": "String functions",
+  "purpose": "SQL-standard regex functions",
+  "sql_server": "(no equivalent)",
+  "postgresql": "REGEXP_COUNT, REGEXP_INSTR, REGEXP_SUBSTR (PostgreSQL 15+)",
+  "sec": "8.2"
+ },
+ {
+  "group": "Date and time functions",
+  "purpose": "Current date and time",
+  "sql_server": "GETDATE()",
+  "postgresql": "NOW(), or CURRENT_TIMESTAMP",
+  "sec": "8.2"
+ },
+ {
+  "group": "Date and time functions",
+  "purpose": "Current date only",
+  "sql_server": "CAST(GETDATE() AS DATE)",
+  "postgresql": "CURRENT_DATE",
+  "sec": "8.2"
+ },
+ {
+  "group": "Date and time functions",
+  "purpose": "Current time only",
+  "sql_server": "CAST(GETDATE() AS TIME)",
+  "postgresql": "CURRENT_TIME",
+  "sec": "8.2"
+ },
+ {
+  "group": "Date and time functions",
+  "purpose": "Current UTC time",
+  "sql_server": "GETUTCDATE()",
+  "postgresql": "NOW() AT TIME ZONE 'UTC'",
+  "sec": "8.2"
+ },
+ {
+  "group": "Date and time functions",
+  "purpose": "Add an interval to a date",
+  "sql_server": "DATEADD",
+  "postgresql": "+ INTERVAL '...', e.g. date_col + INTERVAL '1 day'",
+  "sec": "8.2"
+ },
+ {
+  "group": "Date and time functions",
+  "purpose": "Difference between two dates",
+  "sql_server": "DATEDIFF",
+  "postgresql": "Subtraction (yields an interval), or EXTRACT(EPOCH FROM ...)",
+  "sec": "8.2"
+ },
+ {
+  "group": "Date and time functions",
+  "purpose": "Extract a date part",
+  "sql_server": "DATEPART, or YEAR()/MONTH()/DAY()",
+  "postgresql": "DATE_PART, or EXTRACT(part FROM ...)",
+  "sec": "8.2"
+ },
+ {
+  "group": "Date and time functions",
+  "purpose": "Truncate to a date part",
+  "sql_server": "DATETRUNC (2022+)",
+  "postgresql": "DATE_TRUNC",
+  "sec": "8.2"
+ },
+ {
+  "group": "Date and time functions",
+  "purpose": "Format a date as text",
+  "sql_server": "FORMAT, or CONVERT with a style code",
+  "postgresql": "TO_CHAR",
+  "sec": "8.2"
+ },
+ {
+  "group": "Date and time functions",
+  "purpose": "Parse text into a date",
+  "sql_server": "CONVERT / TRY_CONVERT / PARSE",
+  "postgresql": "TO_DATE, TO_TIMESTAMP, or CAST/::",
+  "sec": "8.2"
+ },
+ {
+  "group": "Date and time functions",
+  "purpose": "Last day of the month",
+  "sql_server": "EOMONTH",
+  "postgresql": "(DATE_TRUNC('month', d) + INTERVAL '1 month - 1 day')::date",
+  "sec": "8.2"
+ },
+ {
+  "group": "Date and time functions",
+  "purpose": "Day of week",
+  "sql_server": "DATEPART(weekday, ...) / DATENAME",
+  "postgresql": "EXTRACT(DOW FROM ...), or TO_CHAR(d, 'Day')",
+  "sec": "8.2"
+ },
+ {
+  "group": "Date and time functions",
+  "purpose": "Age between two dates, as a calendar interval",
+  "sql_server": "DATEDIFF(year, ...) (integer only)",
+  "postgresql": "AGE(d1, d2) (returns a full interval: years, months, days)",
+  "sec": "8.2"
+ },
+ {
+  "group": "Mathematical functions",
+  "purpose": "Absolute value",
+  "sql_server": "ABS",
+  "postgresql": "ABS",
+  "sec": "8.2"
+ },
+ {
+  "group": "Mathematical functions",
+  "purpose": "Ceiling / floor",
+  "sql_server": "CEILING / FLOOR",
+  "postgresql": "CEIL / FLOOR",
+  "sec": "8.2"
+ },
+ {
+  "group": "Mathematical functions",
+  "purpose": "Round",
+  "sql_server": "ROUND(x, n)",
+  "postgresql": "ROUND(x, n)",
+  "sec": "8.2"
+ },
+ {
+  "group": "Mathematical functions",
+  "purpose": "Truncate",
+  "sql_server": "ROUND(x, n, 1)",
+  "postgresql": "TRUNC(x, n)",
+  "sec": "8.2"
+ },
+ {
+  "group": "Mathematical functions",
+  "purpose": "Power / square root",
+  "sql_server": "POWER / SQRT",
+  "postgresql": "POWER / SQRT",
+  "sec": "8.2"
+ },
+ {
+  "group": "Mathematical functions",
+  "purpose": "Exponential / logarithm",
+  "sql_server": "EXP / LOG / LOG10",
+  "postgresql": "EXP / LN / LOG / LOG(base, x)",
+  "sec": "8.2"
+ },
+ {
+  "group": "Mathematical functions",
+  "purpose": "Modulo",
+  "sql_server": "%",
+  "postgresql": "%, or MOD(x, y)",
+  "sec": "8.2"
+ },
+ {
+  "group": "Mathematical functions",
+  "purpose": "Sign of a number",
+  "sql_server": "SIGN",
+  "postgresql": "SIGN",
+  "sec": "8.2"
+ },
+ {
+  "group": "Mathematical functions",
+  "purpose": "Random number (0 to 1)",
+  "sql_server": "RAND()",
+  "postgresql": "RANDOM()",
+  "sec": "8.2"
+ },
+ {
+  "group": "Mathematical functions",
+  "purpose": "Constant pi",
+  "sql_server": "PI()",
+  "postgresql": "PI()",
+  "sec": "8.2"
+ },
+ {
+  "group": "Aggregate functions",
+  "purpose": "Count / sum / average / min / max",
+  "sql_server": "COUNT / SUM / AVG / MIN / MAX",
+  "postgresql": "COUNT / SUM / AVG / MIN / MAX",
+  "sec": "8.2"
+ },
+ {
+  "group": "Aggregate functions",
+  "purpose": "String aggregation",
+  "sql_server": "STRING_AGG (2017+)",
+  "postgresql": "STRING_AGG",
+  "sec": "8.2"
+ },
+ {
+  "group": "Aggregate functions",
+  "purpose": "Array aggregation",
+  "sql_server": "(no built-in; FOR JSON as a workaround)",
+  "postgresql": "ARRAY_AGG",
+  "sec": "8.2"
+ },
+ {
+  "group": "Aggregate functions",
+  "purpose": "JSON aggregation",
+  "sql_server": "FOR JSON clause",
+  "postgresql": "JSON_AGG, JSONB_AGG",
+  "sec": "8.2"
+ },
+ {
+  "group": "Aggregate functions",
+  "purpose": "Standard deviation / variance",
+  "sql_server": "STDEV / STDEVP, VAR / VARP",
+  "postgresql": "STDDEV_SAMP / STDDEV_POP, VAR_SAMP / VAR_POP",
+  "sec": "8.2"
+ },
+ {
+  "group": "Aggregate functions",
+  "purpose": "Conditional aggregation",
+  "sql_server": "SUM(CASE WHEN ... THEN 1 ELSE 0 END)",
+  "postgresql": "Same CASE pattern, or COUNT(*) FILTER (WHERE ...)",
+  "sec": "8.2"
+ },
+ {
+  "group": "Aggregate functions",
+  "purpose": "Grouping sets / cube / rollup",
+  "sql_server": "GROUPING SETS, CUBE, ROLLUP",
+  "postgresql": "GROUPING SETS, CUBE, ROLLUP",
+  "sec": "8.2"
+ },
+ {
+  "group": "Aggregate functions",
+  "purpose": "Percentile",
+  "sql_server": "PERCENTILE_CONT, PERCENTILE_DISC (as window functions)",
+  "postgresql": "PERCENTILE_CONT, PERCENTILE_DISC (as ordered-set aggregates)",
+  "sec": "8.2"
+ },
+ {
+  "group": "Conditional expressions and NULL handling",
+  "purpose": "Two-argument null coalescing",
+  "sql_server": "ISNULL(a, b)",
+  "postgresql": "COALESCE(a, b)",
+  "sec": "8.2"
+ },
+ {
+  "group": "Conditional expressions and NULL handling",
+  "purpose": "N-argument null coalescing",
+  "sql_server": "(no built-in; nested ISNULL)",
+  "postgresql": "COALESCE(a, b, c, ...)",
+  "sec": "8.2"
+ },
+ {
+  "group": "Conditional expressions and NULL handling",
+  "purpose": "Return null if two values are equal",
+  "sql_server": "NULLIF",
+  "postgresql": "NULLIF",
+  "sec": "8.2"
+ },
+ {
+  "group": "Conditional expressions and NULL handling",
+  "purpose": "Inline conditional",
+  "sql_server": "IIF(cond, a, b) (2012+)",
+  "postgresql": "(no direct equivalent; use CASE WHEN cond THEN a ELSE b END)",
+  "sec": "8.2"
+ },
+ {
+  "group": "Conditional expressions and NULL handling",
+  "purpose": "Multi-branch conditional",
+  "sql_server": "CASE WHEN ... THEN ... END",
+  "postgresql": "CASE WHEN ... THEN ... END",
+  "sec": "8.2"
+ },
+ {
+  "group": "Type conversion",
+  "purpose": "Convert with explicit type",
+  "sql_server": "CAST(x AS type)",
+  "postgresql": "CAST(x AS type), or the shorthand x::type",
+  "sec": "8.2"
+ },
+ {
+  "group": "Type conversion",
+  "purpose": "Convert with style/format code",
+  "sql_server": "CONVERT(type, x, style)",
+  "postgresql": "TO_CHAR/TO_DATE/TO_NUMBER for formatted conversions",
+  "sec": "8.2"
+ },
+ {
+  "group": "Type conversion",
+  "purpose": "Convert, returning NULL on failure",
+  "sql_server": "TRY_CAST / TRY_CONVERT",
+  "postgresql": "No direct equivalent; pg_input_is_valid() (PostgreSQL 16+) tests validity",
+  "sec": "8.2"
+ },
+ {
+  "group": "Window functions",
+  "purpose": "Skip NULLs in a window function",
+  "sql_server": "IGNORE NULLS on FIRST_VALUE, LAST_VALUE, LAG, LEAD (SQL Server 2022+)",
+  "postgresql": "Same IGNORE NULLS syntax in PostgreSQL 19+; a subquery rewrite before that",
+  "sec": "8.2"
+ },
+ {
+  "group": "JSON functions",
+  "purpose": "Extract a scalar value",
+  "sql_server": "JSON_VALUE",
+  "postgresql": "->> operator, or JSON_VALUE (PostgreSQL 17+, SQL-standard form)",
+  "sec": "8.2"
+ },
+ {
+  "group": "JSON functions",
+  "purpose": "Extract an object/array",
+  "sql_server": "JSON_QUERY",
+  "postgresql": "-> operator, or JSON_QUERY (PostgreSQL 17+)",
+  "sec": "8.2"
+ },
+ {
+  "group": "JSON functions",
+  "purpose": "Test whether text is valid JSON",
+  "sql_server": "ISJSON",
+  "postgresql": "IS JSON (PostgreSQL 16+)",
+  "sec": "8.2"
+ },
+ {
+  "group": "JSON functions",
+  "purpose": "Modify a value in place",
+  "sql_server": "JSON_MODIFY",
+  "postgresql": "JSONB_SET",
+  "sec": "8.2"
+ },
+ {
+  "group": "JSON functions",
+  "purpose": "Shred JSON into rows/columns",
+  "sql_server": "OPENJSON",
+  "postgresql": "JSON_TABLE (PostgreSQL 17+), or JSONB_TO_RECORDSET",
+  "sec": "8.3"
+ },
+ {
+  "group": "JSON functions",
+  "purpose": "Build JSON from query results",
+  "sql_server": "FOR JSON PATH / FOR JSON AUTO",
+  "postgresql": "JSON_AGG, JSONB_BUILD_OBJECT, ROW_TO_JSON",
+  "sec": "8.2"
+ },
+ {
+  "group": "JSON functions",
+  "purpose": "Path-based query",
+  "sql_server": "(no direct equivalent)",
+  "postgresql": "JSONB_PATH_QUERY (SQL/JSON path expressions)",
+  "sec": "8.2"
+ },
+ {
+  "group": "System and metadata functions",
+  "purpose": "Server/engine version",
+  "sql_server": "@@VERSION",
+  "postgresql": "VERSION()",
+  "sec": "8.2"
+ },
+ {
+  "group": "System and metadata functions",
+  "purpose": "Current database name",
+  "sql_server": "DB_NAME()",
+  "postgresql": "CURRENT_DATABASE()",
+  "sec": "8.2"
+ },
+ {
+  "group": "System and metadata functions",
+  "purpose": "Current schema",
+  "sql_server": "SCHEMA_NAME()",
+  "postgresql": "CURRENT_SCHEMA()",
+  "sec": "8.2"
+ },
+ {
+  "group": "System and metadata functions",
+  "purpose": "Resolve an object name to its ID",
+  "sql_server": "OBJECT_ID",
+  "postgresql": "TO_REGCLASS",
+  "sec": "8.2"
+ },
+ {
+  "group": "System and metadata functions",
+  "purpose": "Rows affected by the last statement",
+  "sql_server": "@@ROWCOUNT",
+  "postgresql": "GET DIAGNOSTICS ... = ROW_COUNT (PL/pgSQL)",
+  "sec": "8.13"
+ },
+ {
+  "group": "System and metadata functions",
+  "purpose": "Last identity value inserted",
+  "sql_server": "SCOPE_IDENTITY() / @@IDENTITY",
+  "postgresql": "RETURNING <column>, or CURRVAL(...)",
+  "sec": "8.13"
+ },
+ {
+  "group": "System and metadata functions",
+  "purpose": "Generate a new GUID/UUID",
+  "sql_server": "NEWID()",
+  "postgresql": "GEN_RANDOM_UUID(), or UUIDV7() (PostgreSQL 18+, timestamp-ordered)",
+  "sec": "8.2"
+ },
+ {
+  "group": "System and metadata functions",
+  "purpose": "Auto-increment column",
+  "sql_server": "INT IDENTITY",
+  "postgresql": "GENERATED ALWAYS AS IDENTITY, or the older SERIAL pseudo-type",
+  "sec": "6.5"
+ },
+ {
+  "group": "System and metadata functions",
+  "purpose": "Greatest/least across columns",
+  "sql_server": "(no direct equivalent before SQL Server 2022)",
+  "postgresql": "GREATEST / LEAST",
+  "sec": "8.2"
+ }
+]

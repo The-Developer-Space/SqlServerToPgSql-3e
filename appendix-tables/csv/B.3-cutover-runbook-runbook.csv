@@ -1,0 +1,16 @@
+﻿Group,Field,Entry,Sec.
+Scope and strategy,Database or wave,,16.4
+Scope and strategy,Complexity score (B.1) and platform (B.2),,16.6
+Scope and strategy,Cutover strategy,☐ Short write pause   ☐ Blue/green   ☐ Canary   ☐ Feature flags   ☐ Other:,16.6
+Scope and strategy,"Cutover date, and freeze window start and end",,16.4
+Synchronization and soak-in,Synchronization mechanism,☐ AWS DMS   ☐ Azure DMS   ☐ Debezium and Kafka   ☐ Other:,16.2
+Synchronization and soak-in,Replication lag required before proceeding,,16.2
+Synchronization and soak-in,Soak-in patterns used,☐ Read-only validation   ☐ Shadow traffic   ☐ Limited production pilot,16.3
+Synchronization and soak-in,"Soak-in length, and why it matches the complexity score",,16.3
+Synchronization and soak-in,"Load test: date, client counts, and p95 and p99 latency against the SQL Server baseline",,16.3
+Rehearsal,Rehearsal date and total time,,16.4
+Rehearsal,"Gaps found and fixed (connection strings, DNS or connection caching beyond the TTL, hardcoded hostnames)",,16.4
+Coordination,"Cutover lead, who also holds abort authority",,16.7
+Coordination,Owner of stakeholder communications,,16.7
+Coordination,"Freeze window announcement: who, when, and channel",,16.7
+Coordination,Live communication channel open for the whole event,,16.7

@@ -1,0 +1,31 @@
+﻿Group,Field,Entry,Sec.
+Identification,Scope,☐ One database   ☐ A wave   ☐ The portfolio,1.2
+Identification,"Currency, and period of every figure",☐ Per month   ☐ Per year,1.2
+Identification,"Prepared by, and date",,1.2
+SQL Server cost today,Edition and version,,1.2
+SQL Server cost today,Licensing model,☐ Per core   ☐ Server plus CALs   ☐ Subscription   ☐ Other:,1.2
+SQL Server cost today,"Licensed cores, and the annual license and Software Assurance cost",,1.2
+SQL Server cost today,"Standby, availability group, and disaster recovery licensing",,1.2
+SQL Server cost today,"Host, virtual machine, storage, and backup cost",,1.2
+SQL Server cost today,"Monitoring, backup, and other tools that exist for SQL Server",,1.2
+SQL Server cost today,Operations staff time (fraction of a full-time role),,1.3
+SQL Server cost today,"Support or licensing renewal date, and the end of support date",,1.1
+PostgreSQL cost projected,Platform and service (from the B.2 record),,5.9
+PostgreSQL cost projected,"Instance size and count, with the sizing basis",,15.7
+PostgreSQL cost projected,"Storage, IOPS, and backup retention",,15.7
+PostgreSQL cost projected,"Replicas, standby, and second region",,14.8
+PostgreSQL cost projected,"Data transfer between zones, regions, and the internet",,5.4
+PostgreSQL cost projected,Billing model fits the workload shape,☐ Provisioned   ☐ Reserved   ☐ Serverless   ☐ Self-managed,15.8
+PostgreSQL cost projected,"Support plan, or the managed service premium",,5.4
+PostgreSQL cost projected,"Monitoring, pooling, and backup tooling",,13.8
+PostgreSQL cost projected,Operations staff time (fraction of a full-time role),,1.3
+One-time migration cost,Conversion and testing effort (person-days),,4.3
+One-time migration cost,"Parallel running: months, and the cost of both platforms",,16.5
+One-time migration cost,Training (from the B.9 plan),,1.3
+One-time migration cost,"Tools, contractors, and extra environments",,10.6
+One-time migration cost,"Contingency, as a percentage",,4.4
+Result,"Annual cost: SQL Server, then PostgreSQL",,1.2
+Result,"Break-even date, counting the one-time cost",,1.2
+Result,Assumptions that would change the answer,,1.2
+Result,"Reviewed by finance, and date",,1.2
+Result,Actual figures entered after cutover: date,,17.6

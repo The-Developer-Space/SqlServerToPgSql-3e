@@ -1,0 +1,32 @@
+[
+ {
+  "sql_server_level": "READ UNCOMMITTED",
+  "postgresql_level": "READ UNCOMMITTED",
+  "difference": "Accepted, and behaves as READ COMMITTED"
+ },
+ {
+  "sql_server_level": "READ COMMITTED, locking (the default)",
+  "postgresql_level": "READ COMMITTED (the default)",
+  "difference": "Readers never wait for writers"
+ },
+ {
+  "sql_server_level": "READ COMMITTED with READ_COMMITTED_SNAPSHOT",
+  "postgresql_level": "READ COMMITTED",
+  "difference": "The closest match: each statement sees one snapshot"
+ },
+ {
+  "sql_server_level": "SNAPSHOT",
+  "postgresql_level": "REPEATABLE READ",
+  "difference": "One snapshot per transaction. A conflicting update fails with 40001 instead of waiting"
+ },
+ {
+  "sql_server_level": "REPEATABLE READ, locking",
+  "postgresql_level": "No equivalent",
+  "difference": "Use REPEATABLE READ for stable reads, or FOR SHARE for a held lock"
+ },
+ {
+  "sql_server_level": "SERIALIZABLE, key-range locks",
+  "postgresql_level": "SERIALIZABLE",
+  "difference": "Serializable Snapshot Isolation. It does not block, and it can fail with 40001"
+ }
+]

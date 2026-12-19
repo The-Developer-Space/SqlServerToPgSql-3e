@@ -1,0 +1,132 @@
+[
+ {
+  "sql_server": "2627 primary key violation, 2601 duplicate key in a unique index",
+  "postgresql_sqlstate_and_condition": "23505 unique_violation",
+  "notes": "One condition for both numbers. The constraint name is in the error message"
+ },
+ {
+  "sql_server": "547 foreign key conflict on insert, update, or delete",
+  "postgresql_sqlstate_and_condition": "23503 foreign_key_violation",
+  "notes": "SQL Server also reports CHECK constraint failures as 547. PostgreSQL uses 23514 check_violation for those"
+ },
+ {
+  "sql_server": "515 cannot insert NULL",
+  "postgresql_sqlstate_and_condition": "23502 not_null_violation",
+  "notes": ""
+ },
+ {
+  "sql_server": "8152 string or binary data would be truncated, 2628 the newer form that names the value",
+  "postgresql_sqlstate_and_condition": "22001 string_data_right_truncation",
+  "notes": "An explicit cast such as CAST(x AS varchar(5)) truncates silently in PostgreSQL. Only an assignment to a column raises the error"
+ },
+ {
+  "sql_server": "8115 arithmetic overflow",
+  "postgresql_sqlstate_and_condition": "22003 numeric_value_out_of_range",
+  "notes": ""
+ },
+ {
+  "sql_server": "8134 divide by zero",
+  "postgresql_sqlstate_and_condition": "22012 division_by_zero",
+  "notes": ""
+ },
+ {
+  "sql_server": "245 conversion failed, 8114 error converting data type",
+  "postgresql_sqlstate_and_condition": "22P02 invalid_text_representation, or 22007 invalid_datetime_format for dates",
+  "notes": "Text to number or boolean is 22P02. Text to date or time is 22007"
+ },
+ {
+  "sql_server": "512 subquery returned more than one value",
+  "postgresql_sqlstate_and_condition": "21000 cardinality_violation",
+  "notes": ""
+ },
+ {
+  "sql_server": "1205 deadlock victim",
+  "postgresql_sqlstate_and_condition": "40P01 deadlock_detected",
+  "notes": "Retry the whole transaction (Chapter 9, Section 9.5)"
+ },
+ {
+  "sql_server": "3960 snapshot isolation update conflict",
+  "postgresql_sqlstate_and_condition": "40001 serialization_failure",
+  "notes": "Raised under Repeatable Read and Serializable. Retry the whole transaction"
+ },
+ {
+  "sql_server": "1222 lock request timeout exceeded",
+  "postgresql_sqlstate_and_condition": "55P03 lock_not_available",
+  "notes": "Raised when lock_timeout expires or NOWAIT cannot take the lock. A statement_timeout expiry is 57014 query_canceled, a different condition"
+ },
+ {
+  "sql_server": "207 invalid column name",
+  "postgresql_sqlstate_and_condition": "42703 undefined_column",
+  "notes": ""
+ },
+ {
+  "sql_server": "208 invalid object name",
+  "postgresql_sqlstate_and_condition": "42P01 undefined_table",
+  "notes": "Also the symptom of a mixed-case name that was created with quotes (Section 3.5)"
+ },
+ {
+  "sql_server": "2812 could not find stored procedure",
+  "postgresql_sqlstate_and_condition": "42883 undefined_function",
+  "notes": "Procedures and functions share the condition. It also means no overload matches the argument types"
+ },
+ {
+  "sql_server": "2714 object already exists",
+  "postgresql_sqlstate_and_condition": "42P07 duplicate_table",
+  "notes": "Covers tables, views, indexes, and sequences. Other object kinds use 42710 duplicate_object"
+ },
+ {
+  "sql_server": "1801 database already exists",
+  "postgresql_sqlstate_and_condition": "42P04 duplicate_database",
+  "notes": ""
+ },
+ {
+  "sql_server": "102 incorrect syntax",
+  "postgresql_sqlstate_and_condition": "42601 syntax_error",
+  "notes": ""
+ },
+ {
+  "sql_server": "229 permission denied",
+  "postgresql_sqlstate_and_condition": "42501 insufficient_privilege",
+  "notes": "Chapter 12, Section 12.2"
+ },
+ {
+  "sql_server": "18456 login failed",
+  "postgresql_sqlstate_and_condition": "28P01 invalid_password, or 28000 invalid_authorization_specification",
+  "notes": "A wrong password is 28P01. Other rejections, such as no matching pg_hba.conf entry, are 28000"
+ },
+ {
+  "sql_server": "4060 cannot open the requested database",
+  "postgresql_sqlstate_and_condition": "3D000 invalid_catalog_name",
+  "notes": ""
+ },
+ {
+  "sql_server": "50000 and up, from RAISERROR or THROW",
+  "postgresql_sqlstate_and_condition": "P0001 raise_exception",
+  "notes": "Set your own code with RAISE EXCEPTION ... USING ERRCODE"
+ },
+ {
+  "sql_server": "3902, 3903 COMMIT or ROLLBACK with no matching BEGIN",
+  "postgresql_sqlstate_and_condition": "25P01 no_active_sql_transaction",
+  "notes": "PostgreSQL reports it as a warning and carries on"
+ },
+ {
+  "sql_server": "1105 could not allocate space",
+  "postgresql_sqlstate_and_condition": "53100 disk_full",
+  "notes": ""
+ },
+ {
+  "sql_server": "701 insufficient memory",
+  "postgresql_sqlstate_and_condition": "53200 out_of_memory",
+  "notes": ""
+ },
+ {
+  "sql_server": "No direct number: the connection limit is reached",
+  "postgresql_sqlstate_and_condition": "53300 too_many_connections",
+  "notes": "Chapter 15, Section 15.2"
+ },
+ {
+  "sql_server": "No error: T-SQL keeps the first row, or leaves the variable unchanged",
+  "postgresql_sqlstate_and_condition": "P0002 no_data_found, P0003 too_many_rows",
+  "notes": "Raised only by SELECT INTO STRICT (A.6)"
+ }
+]

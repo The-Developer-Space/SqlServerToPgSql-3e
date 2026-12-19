@@ -1,0 +1,16 @@
+﻿SQL Server wait type,PostgreSQL wait event,What to check
+"PAGEIOLATCH_SH, PAGEIOLATCH_EX: reading a data page from disk","IO:DataFileRead, and IPC:BufferIO when another backend is already reading the page",Disk reads. Check the cache hit rate and shared_buffers (15.3)
+"PAGELATCH_EX, PAGELATCH_SH: contention on an in-memory page","LWLock:BufferContent before PostgreSQL 19. In 19, type Buffer: BufferShared, BufferShareExclusive, BufferExclusive",Hot pages. Renamed in 19 (Appendix D.3)
+WRITELOG: commit waiting for the log flush,"IO:WALSync, IO:WALWrite, LWLock:WALWrite","Commit latency. Storage speed, or synchronous_commit"
+"LCK_M_S, LCK_M_U, LCK_M_X: waiting for a lock","Lock:transactionid, Lock:tuple, Lock:relation",Blocking. Find the blocker with pg_blocking_pids (13.3)
+ASYNC_NETWORK_IO: the client is not consuming results,Client:ClientWrite,A slow client or a large result set
+No SQL Server counterpart: the session is idle,Client:ClientRead,Waiting for the next command. Normal for an idle session
+"CXPACKET, CXCONSUMER: parallel query coordination","IPC:ExecuteGather, IPC:ParallelFinish",Parallel waits are normal. Check them only when a parallel query is slow
+SOS_SCHEDULER_YIELD: CPU pressure,No wait event. A backend running on the CPU shows an empty wait_event,High CPU with many active backends and no waits
+RESOURCE_SEMAPHORE: waiting for a query memory grant,No equivalent. Spills to disk show as IO:BufFileRead and IO:BufFileWrite,"work_mem is per operation, not a grant (15.3)"
+IO_COMPLETION: non-data-page I/O,"IO:BufFileRead, IO:BufFileWrite",Temporary files for sorts and hashes
+THREADPOOL: no worker thread available,No wait event. New connections fail with 53300,Pooling (15.2)
+HADR_SYNC_COMMIT: synchronous replica hardening the log,IPC:SyncRep,A slow or distant synchronous standby (14.2)
+LATCH_EX: internal latch contention,"LWLock:LockManager, LWLock:ProcArray, and other LWLock events",Look up the specific event rather than guessing
+WAITFOR,Timeout:PgSleep,A pg_sleep call
+No SQL Server counterpart,"Timeout:VacuumDelay, Lock:extend, Lock:advisory","Vacuum throttling, relation growth, and application advisory locks"

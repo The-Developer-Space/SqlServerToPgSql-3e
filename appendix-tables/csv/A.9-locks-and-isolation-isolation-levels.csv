@@ -1,0 +1,7 @@
+﻿SQL Server level,PostgreSQL level,Difference
+READ UNCOMMITTED,READ UNCOMMITTED,"Accepted, and behaves as READ COMMITTED"
+"READ COMMITTED, locking (the default)",READ COMMITTED (the default),Readers never wait for writers
+READ COMMITTED with READ_COMMITTED_SNAPSHOT,READ COMMITTED,The closest match: each statement sees one snapshot
+SNAPSHOT,REPEATABLE READ,One snapshot per transaction. A conflicting update fails with 40001 instead of waiting
+"REPEATABLE READ, locking",No equivalent,"Use REPEATABLE READ for stable reads, or FOR SHARE for a held lock"
+"SERIALIZABLE, key-range locks",SERIALIZABLE,"Serializable Snapshot Isolation. It does not block, and it can fail with 40001"

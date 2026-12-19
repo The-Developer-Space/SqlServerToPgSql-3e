@@ -1,0 +1,27 @@
+﻿SQL Server,PostgreSQL SQLSTATE and condition,Notes
+"2627 primary key violation, 2601 duplicate key in a unique index",23505 unique_violation,One condition for both numbers. The constraint name is in the error message
+"547 foreign key conflict on insert, update, or delete",23503 foreign_key_violation,SQL Server also reports CHECK constraint failures as 547. PostgreSQL uses 23514 check_violation for those
+515 cannot insert NULL,23502 not_null_violation,
+"8152 string or binary data would be truncated, 2628 the newer form that names the value",22001 string_data_right_truncation,An explicit cast such as CAST(x AS varchar(5)) truncates silently in PostgreSQL. Only an assignment to a column raises the error
+8115 arithmetic overflow,22003 numeric_value_out_of_range,
+8134 divide by zero,22012 division_by_zero,
+"245 conversion failed, 8114 error converting data type","22P02 invalid_text_representation, or 22007 invalid_datetime_format for dates",Text to number or boolean is 22P02. Text to date or time is 22007
+512 subquery returned more than one value,21000 cardinality_violation,
+1205 deadlock victim,40P01 deadlock_detected,"Retry the whole transaction (Chapter 9, Section 9.5)"
+3960 snapshot isolation update conflict,40001 serialization_failure,Raised under Repeatable Read and Serializable. Retry the whole transaction
+1222 lock request timeout exceeded,55P03 lock_not_available,"Raised when lock_timeout expires or NOWAIT cannot take the lock. A statement_timeout expiry is 57014 query_canceled, a different condition"
+207 invalid column name,42703 undefined_column,
+208 invalid object name,42P01 undefined_table,Also the symptom of a mixed-case name that was created with quotes (Section 3.5)
+2812 could not find stored procedure,42883 undefined_function,Procedures and functions share the condition. It also means no overload matches the argument types
+2714 object already exists,42P07 duplicate_table,"Covers tables, views, indexes, and sequences. Other object kinds use 42710 duplicate_object"
+1801 database already exists,42P04 duplicate_database,
+102 incorrect syntax,42601 syntax_error,
+229 permission denied,42501 insufficient_privilege,"Chapter 12, Section 12.2"
+18456 login failed,"28P01 invalid_password, or 28000 invalid_authorization_specification","A wrong password is 28P01. Other rejections, such as no matching pg_hba.conf entry, are 28000"
+4060 cannot open the requested database,3D000 invalid_catalog_name,
+"50000 and up, from RAISERROR or THROW",P0001 raise_exception,Set your own code with RAISE EXCEPTION ... USING ERRCODE
+"3902, 3903 COMMIT or ROLLBACK with no matching BEGIN",25P01 no_active_sql_transaction,PostgreSQL reports it as a warning and carries on
+1105 could not allocate space,53100 disk_full,
+701 insufficient memory,53200 out_of_memory,
+No direct number: the connection limit is reached,53300 too_many_connections,"Chapter 15, Section 15.2"
+"No error: T-SQL keeps the first row, or leaves the variable unchanged","P0002 no_data_found, P0003 too_many_rows",Raised only by SELECT INTO STRICT (A.6)
